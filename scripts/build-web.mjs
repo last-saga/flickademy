@@ -19,6 +19,11 @@ for (const [dir, html] of [["www", app], ["public", web]]) {
   cpSync("assets/fonts", dir + "/fonts", { recursive: true }); cpSync("assets/three.min.js", dir + "/three.min.js");
   for (const f of ["langs.json", "hands.json", "wood.jpg", "woodb.jpg", "chalk.jpg", "felt.jpg", "floor.jpg"]) cpSync("src/" + f, dir + "/" + f);
 }
+// docs/ is the public website (GitHub Pages): the same offline game as in the app, next to the privacy and support pages
+writeFileSync("docs/index.html", one(web, '<meta name="viewport"', '<script>window.FK_APP=1</script>\n<meta name="viewport"')
+  .replace("</title>", '</title>\n<meta property="og:title" content="Flickademy"><meta property="og:description" content="Penny football on a school desk"><meta property="og:image" content="https://last-saga.github.io/flickademy/icon-512.png">'));
+rmSync("docs/fonts", { recursive: true, force: true }); cpSync("www/fonts", "docs/fonts", { recursive: true });
+for (const f of ["three.min.js", "langs.json", "hands.json", "wood.jpg", "woodb.jpg", "chalk.jpg", "felt.jpg", "floor.jpg"]) cpSync("www/" + f, "docs/" + f);
 for (const f of ["icon-180.png", "icon-192.png"]) cpSync("docs/" + f, "public/" + f);
 const ext = [...app.matchAll(/(?:src|href)=["'`]?(https?:[^"'`>\s]+)/g)].map(m => m[1]).filter(u => !u.includes("${"));
 if (ext.length) throw new Error("external files in the app build: " + ext.join(", "));
