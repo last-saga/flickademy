@@ -234,7 +234,22 @@
 "beat": "تفوقت على {n}!",
 "notb": "{n} ما زال متقدمًا",
 "tie": "تعادل تام!",
-"rev": "تم الثأر!"
+"rev": "تم الثأر!",
+"talk": "قل شيئًا",
+"say": [
+"جرّب أن تتفوق على هذا!",
+"كان الحظ معك!",
+"هدف جميل!",
+"أريد مباراة ثأر!",
+"أصابعك صدئة!",
+"أسرع قبل الجرس!",
+"مرحبًا!",
+"مباراة جميلة!",
+"كان قريبًا جدًا!",
+"هذه المرة لي!",
+"هل نبدأ؟",
+"تهانينا!"
+]
 },
 "de": {
 "younick": "Dein Spitzname",
@@ -471,7 +486,22 @@
 "beat": "{n} geschlagen!",
 "notb": "{n} liegt noch vorn",
 "tie": "Genau gleich!",
-"rev": "Revanche geglückt!"
+"rev": "Revanche geglückt!",
+"talk": "Sag etwas",
+"say": [
+"Mach das mal besser!",
+"Du hattest Glück!",
+"Schönes Tor!",
+"Ich will Revanche!",
+"Deine Finger sind eingerostet!",
+"Schnell, bevor es klingelt!",
+"Hallo!",
+"Gutes Spiel!",
+"Ganz knapp!",
+"Diesmal gewinne ich!",
+"Bist du bereit?",
+"Glückwunsch!"
+]
 },
 "es": {
 "younick": "Tu apodo",
@@ -708,7 +738,22 @@
 "beat": "¡Superaste a {n}!",
 "notb": "{n} sigue por delante",
 "tie": "¡Empate total!",
-"rev": "¡Revancha cumplida!"
+"rev": "¡Revancha cumplida!",
+"talk": "Di algo",
+"say": [
+"¡Supera esto!",
+"¡Tuviste suerte!",
+"¡Qué golazo!",
+"¡Quiero la revancha!",
+"¡Tienes los dedos oxidados!",
+"¡Corre, que suena el timbre!",
+"¡Hola!",
+"¡Buen partido!",
+"¡Por poco!",
+"¡Esta es mía!",
+"¿Listo?",
+"¡Felicidades!"
+]
 },
 "fr": {
 "younick": "Ton surnom",
@@ -945,7 +990,22 @@
 "beat": "{n} est battu !",
 "notb": "{n} reste devant",
 "tie": "Égalité parfaite !",
-"rev": "Revanche prise !"
+"rev": "Revanche prise !",
+"talk": "Dis quelque chose",
+"say": [
+"Fais mieux que ça !",
+"Tu as eu de la chance !",
+"Joli but !",
+"Je veux ma revanche !",
+"Tes doigts sont rouillés !",
+"Vite, avant la sonnerie !",
+"Salut !",
+"Bien joué !",
+"C’était moins une !",
+"Celle-ci est pour moi !",
+"On y va ?",
+"Bravo !"
+]
 },
 "hi": {
 "younick": "तुम्हारा उपनाम",
@@ -1182,7 +1242,22 @@
 "beat": "{n} से आगे निकल गए!",
 "notb": "{n} अब भी आगे",
 "tie": "पूरी बराबरी!",
-"rev": "बदला पूरा!"
+"rev": "बदला पूरा!",
+"talk": "कुछ कहो",
+"say": [
+"इससे बेहतर करके दिखाओ!",
+"तुम्हारी किस्मत अच्छी थी!",
+"शानदार गोल!",
+"मुझे दोबारा मैच चाहिए!",
+"उंगलियों में ज़ंग लग गई!",
+"घंटी बजने से पहले आओ!",
+"नमस्ते!",
+"अच्छा खेल!",
+"बस ज़रा सा रह गया!",
+"इस बार मेरी बारी!",
+"तैयार हो?",
+"बधाई हो!"
+]
 },
 "ja": {
 "younick": "ニックネーム",
@@ -1419,7 +1494,22 @@
 "beat": "{n} を超えた！",
 "notb": "{n} がまだリード",
 "tie": "まったくの互角！",
-"rev": "かたきを取った！"
+"rev": "かたきを取った！",
+"talk": "ひとこと",
+"say": [
+"これを超えてみて！",
+"ラッキーだったね！",
+"ナイスゴール！",
+"もう一回勝負！",
+"指がさびてるよ！",
+"チャイムの前に急いで！",
+"やあ！",
+"いい試合だった！",
+"おしい！",
+"今度は勝つよ！",
+"準備はいい？",
+"おめでとう！"
+]
 },
 "ko": {
 "younick": "내 별명",
@@ -1656,7 +1746,22 @@
 "beat": "{n} 넘어섰다!",
 "notb": "{n} 아직 앞서 있어요",
 "tie": "완전 동점!",
-"rev": "복수 성공!"
+"rev": "복수 성공!",
+"talk": "한마디 하기",
+"say": [
+"이걸 넘어 봐!",
+"운이 좋았네!",
+"멋진 골이야!",
+"다시 한 판 하자!",
+"손가락이 녹슬었네!",
+"종 치기 전에 와!",
+"안녕!",
+"좋은 경기였어!",
+"아깝다!",
+"이번엔 내 차례야!",
+"준비됐어?",
+"축하해!"
+]
 },
 "pt": {
 "younick": "Seu apelido",
@@ -1893,7 +1998,22 @@
 "beat": "Você superou {n}!",
 "notb": "{n} ainda está na frente",
 "tie": "Empate total!",
-"rev": "Troco dado!"
+"rev": "Troco dado!",
+"talk": "Diga algo",
+"say": [
+"Supera essa!",
+"Você teve sorte!",
+"Que golaço!",
+"Quero revanche!",
+"Seus dedos enferrujaram!",
+"Corre, antes do sinal!",
+"Oi!",
+"Bom jogo!",
+"Foi por pouco!",
+"Essa é minha!",
+"Tudo pronto?",
+"Parabéns!"
+]
 },
 "ru": {
 "younick": "Твоё прозвище",
@@ -2130,7 +2250,22 @@
 "beat": "{n} позади!",
 "notb": "{n} всё ещё впереди",
 "tie": "Полное равенство!",
-"rev": "Месть удалась!"
+"rev": "Месть удалась!",
+"talk": "Скажи что-нибудь",
+"say": [
+"Попробуй лучше!",
+"Тебе повезло!",
+"Красивый гол!",
+"Хочу реванш!",
+"Пальцы заржавели!",
+"Успей до звонка!",
+"Привет!",
+"Хорошая игра!",
+"Чуть-чуть не хватило!",
+"Эта игра за мной!",
+"Начнём?",
+"Поздравляю!"
+]
 },
 "zh": {
 "younick": "你的昵称",
@@ -2367,6 +2502,21 @@
 "beat": "你超过了 {n}！",
 "notb": "{n} 仍然领先",
 "tie": "完全打平！",
-"rev": "报仇成功！"
+"rev": "报仇成功！",
+"talk": "说句话",
+"say": [
+"来超越我呀！",
+"你运气真好！",
+"好球！",
+"我要再比一场！",
+"你的手指生锈啦！",
+"快来，要打铃了！",
+"你好！",
+"打得不错！",
+"就差一点！",
+"这次我赢定了！",
+"准备好了吗？",
+"恭喜！"
+]
 }
 }

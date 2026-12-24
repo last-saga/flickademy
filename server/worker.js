@@ -99,6 +99,7 @@ export class Room {
     if (m.t === 'bye') { this.leave(i); return; }
     if (!G) return;
     if (m.t === 'e' && [0, 1, 2, 3].includes(m.e)) { if (Date.now() - (this.ps[i].et || 0) > 700) { this.ps[i].et = Date.now(); send(foe?.ws, { t: 'e', e: m.e }); } }
+    else if (m.t === 'q' && Number.isInteger(m.q) && m.q > 0 && m.q <= 12) { if (Date.now() - (this.ps[i].qt || 0) > 1500) { this.ps[i].qt = Date.now(); send(foe?.ws, { t: 'q', q: m.q }); } }        // ready-made lines by number, never typed text
     else if (m.t === 'k' && num(m.x) && i !== G.turn) { this.kt = Math.max(-KM, Math.min(KM, m.x)); if (!this.S) { this.k = this.kt; } send(foe?.ws, { t: 'k', x: this.kt }); }
     else if (m.t === 'aim' && i === G.turn && !this.S) { const w = this.hand(m.w); send(foe?.ws, { t: 'aim', i: [0, 1, 2].includes(m.i) ? m.i : -1, an: num(m.an) ? m.an : 0, v: num(m.v) ? Math.min(VMAX * HARD, Math.max(0, m.v)) : 0, w }); }
     else if (m.t === 'shot' && i === G.turn && !this.S && !G.over && [0, 1, 2].includes(m.i) && num(m.an) && num(m.v) && m.v > 150) this.shot(m);
