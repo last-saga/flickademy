@@ -120,7 +120,9 @@
 "عندما يهاجم المنافس حرّك إصبعك الحارس.",
 "لا يوجد ممر؟ ضع يدك الثانية واجعل العملة ترتد عنها.",
 "إن لمست عملة أو سقطت عن الطاولة خسرت دورك.",
-"إذا أخطأ الخصم فأكمل من مكانك أو ابدأ من جديد. وإن لم يوجد ممر فلك ضربة حرة."
+"إذا أخطأ الخصم فأكمل من مكانك أو ابدأ من جديد. وإن لم يوجد ممر فلك ضربة حرة.",
+"لديك ضربة قوية واحدة في كل هجمة. تنطلق العملة أسرع بكثير لكن بدقة أقل: قد تذهب إلى أي مكان بين الخطين.",
+"كل طاولة تنزلق بشكل مختلف: طاولة المدرسة عادية، والسبورة زلقة، والجوخ بطيء."
 ],
 "lv": [
 "سهل",
@@ -207,6 +209,13 @@
 "سارة",
 "يوسف",
 "المدير"
+],
+"hard": "ضربة قوية",
+"hardt": "أسرع لكنها أقل دقة!",
+"df": [
+"عادية",
+"زلقة",
+"بطيئة"
 ]
 },
 "de": {
@@ -330,7 +339,9 @@
 "Greift der Gegner an, schieb deinen Torwartfinger hin und her.",
 "Kein Weg frei? Leg die 2. Hand hin und spiel über Bande.",
 "Berührst du eine Münze oder fällt sie vom Tisch, ist der Gegner dran.",
-"Macht der Gegner einen Fehler, spielst du dort weiter oder fängst von vorn an. Ist keine Lücke frei, hast du einen freien Schuss."
+"Macht der Gegner einen Fehler, spielst du dort weiter oder fängst von vorn an. Ist keine Lücke frei, hast du einen freien Schuss.",
+"Pro Angriff hast du 1 Power-Schuss. Die Münze ist viel schneller, aber ungenauer: Sie kann überall zwischen den beiden Linien landen.",
+"Jeder Tisch rutscht anders: der Schultisch normal, die Tafel glatt, der Filz langsam."
 ],
 "lv": [
 "Leicht",
@@ -417,6 +428,13 @@
 "Lena",
 "Jonas",
 "Rektor"
+],
+"hard": "Power-Schuss",
+"hardt": "Schneller, aber ungenauer!",
+"df": [
+"Normal",
+"Rutschig",
+"Langsam"
 ]
 },
 "es": {
@@ -540,7 +558,9 @@
 "Cuando ataque el rival, mueve tu dedo portero a los lados.",
 "¿Sin hueco? Pon la otra mano y haz rebotar la moneda.",
 "Si tocas otra moneda o se cae, pierdes el turno.",
-"Si el rival falla, sigue desde ahí o empieza de cero. Si no hay hueco, tienes un tiro libre."
+"Si el rival falla, sigue desde ahí o empieza de cero. Si no hay hueco, tienes un tiro libre.",
+"Tienes 1 tiro fuerte por ataque. La moneda va mucho más rápido, pero con menos puntería: puede ir a cualquier punto entre las dos líneas.",
+"Cada mesa desliza distinto: el pupitre es normal, la pizarra resbala y el fieltro frena."
 ],
 "lv": [
 "Fácil",
@@ -627,6 +647,13 @@
 "Sofía",
 "Diego",
 "Director"
+],
+"hard": "Tiro fuerte",
+"hardt": "¡Más rápido, pero menos preciso!",
+"df": [
+"Normal",
+"Resbala",
+"Lenta"
 ]
 },
 "fr": {
@@ -750,7 +777,9 @@
 "Quand le rival attaque, déplace ton doigt gardien.",
 "Pas de passage ? Pose ta 2e main et fais rebondir la pièce.",
 "Si tu touches une pièce ou si elle tombe, tu perds ton tour.",
-"Si le rival se trompe, continue de là ou repars du début. Sans passage possible, tu as un tir libre."
+"Si le rival se trompe, continue de là ou repars du début. Sans passage possible, tu as un tir libre.",
+"Tu as 1 tir puissant par attaque. La pièce part bien plus vite, mais moins droit : elle peut aller partout entre les deux lignes.",
+"Chaque table glisse autrement : le pupitre est normal, le tableau glisse, le feutre freine."
 ],
 "lv": [
 "Facile",
@@ -837,6 +866,13 @@
 "Inès",
 "Théo",
 "Dirlo"
+],
+"hard": "Tir puissant",
+"hardt": "Plus rapide, mais moins précis !",
+"df": [
+"Normale",
+"Glissante",
+"Lente"
 ]
 },
 "hi": {
@@ -960,7 +996,9 @@
 "जब सामने वाला हमला करे, अपनी गोलकीपर उंगली हिलाओ।",
 "रास्ता नहीं? दूसरा हाथ रखो और सिक्के को टकराओ।",
 "सिक्का छू गया या मेज़ से गिरा तो बारी गई।",
-"विरोधी चूके तो वहीं से खेलो या शुरू से। कोई रास्ता न हो तो खुला निशाना मिलता है।"
+"विरोधी चूके तो वहीं से खेलो या शुरू से। कोई रास्ता न हो तो खुला निशाना मिलता है।",
+"हर हमले में 1 ज़ोरदार शॉट मिलता है। सिक्का बहुत तेज़ जाता है, पर निशाना कम सटीक: दोनों रेखाओं के बीच कहीं भी जा सकता है।",
+"हर मेज़ अलग फिसलती है: स्कूल की मेज़ सामान्य, ब्लैकबोर्ड फिसलन वाला, फ़ेल्ट धीमा।"
 ],
 "lv": [
 "आसान",
@@ -1047,6 +1085,13 @@
 "अनन्या",
 "कबीर",
 "हेडसर"
+],
+"hard": "ज़ोरदार शॉट",
+"hardt": "तेज़, पर निशाना चूक सकता है!",
+"df": [
+"सामान्य",
+"फिसलन",
+"धीमी"
 ]
 },
 "ja": {
@@ -1170,7 +1215,9 @@
 "相手の攻撃中は、キーパーの指を左右に動かそう。",
 "道がないときは、もう片方の手を置いてバウンドさせよう。",
 "コインに当たるか机から落ちたら、相手の番。",
-"相手が失敗したら、そのまま続けるか最初から始めるかを選べる。通る道がなければフリーショット。"
+"相手が失敗したら、そのまま続けるか最初から始めるかを選べる。通る道がなければフリーショット。",
+"1回の攻撃で1度だけ強打できる。コインはずっと速いが、ねらいがブレて、2本の点線の間のどこかへ飛ぶ。",
+"机によってすべり方がちがう。学校の机はふつう、黒板はよくすべり、フェルトはおそい。"
 ],
 "lv": [
 "かんたん",
@@ -1257,6 +1304,13 @@
 "はるか",
 "りく",
 "校長"
+],
+"hard": "強打",
+"hardt": "速いけど、ねらいがブレる！",
+"df": [
+"ふつう",
+"よくすべる",
+"おそい"
 ]
 },
 "ko": {
@@ -1380,7 +1434,9 @@
 "상대가 공격할 때 골키퍼 손가락을 좌우로 움직여요.",
 "길이 막혔나요? 다른 손을 놓고 동전을 튕겨요.",
 "동전에 닿거나 책상에서 떨어지면 상대 차례예요.",
-"상대가 실수하면 그 자리에서 이어 하거나 처음부터 시작해요. 길이 없으면 자유 튕기기를 얻어요."
+"상대가 실수하면 그 자리에서 이어 하거나 처음부터 시작해요. 길이 없으면 자유 튕기기를 얻어요.",
+"공격마다 강슛을 1번 쓸 수 있어요. 동전이 훨씬 빠르지만 덜 정확해서 두 점선 사이 어디로든 갈 수 있어요.",
+"책상마다 미끄러짐이 달라요. 학교 책상은 보통, 칠판은 미끄럽고, 펠트는 느려요."
 ],
 "lv": [
 "쉬움",
@@ -1467,6 +1523,13 @@
 "하은",
 "준서",
 "교장"
+],
+"hard": "강슛",
+"hardt": "빠르지만 덜 정확해요!",
+"df": [
+"보통",
+"미끄러움",
+"느림"
 ]
 },
 "pt": {
@@ -1590,7 +1653,9 @@
 "Quando o rival atacar, mova seu dedo goleiro para os lados.",
 "Sem espaço? Ponha a outra mão e faça a moeda bater nela.",
 "Se tocar em outra moeda ou cair da mesa, perde a vez.",
-"Se o rival errar, continue dali ou recomece. Se não houver espaço, você ganha um toque livre."
+"Se o rival errar, continue dali ou recomece. Se não houver espaço, você ganha um toque livre.",
+"Você tem 1 chute forte por ataque. A moeda vai muito mais rápido, mas com menos precisão: pode ir a qualquer ponto entre as duas linhas.",
+"Cada mesa desliza de um jeito: a carteira é normal, a lousa é escorregadia e o feltro é lento."
 ],
 "lv": [
 "Fácil",
@@ -1677,6 +1742,13 @@
 "Laura",
 "Rafael",
 "Diretor"
+],
+"hard": "Chute forte",
+"hardt": "Mais rápido, mas menos preciso!",
+"df": [
+"Normal",
+"Desliza",
+"Lenta"
 ]
 },
 "ru": {
@@ -1800,7 +1872,9 @@
 "Когда атакует соперник, двигай палец-вратарь.",
 "Нет прохода? Положи вторую руку и сыграй рикошетом.",
 "Задел монету или уронил её со стола — ход переходит.",
-"Соперник ошибся? Продолжай оттуда или начни сначала. Если прохода нет, получаешь свободный удар."
+"Соперник ошибся? Продолжай оттуда или начни сначала. Если прохода нет, получаешь свободный удар.",
+"За атаку есть 1 сильный удар. Монета летит намного быстрее, но не так точно: куда угодно между двумя линиями.",
+"Столы скользят по-разному: парта обычная, доска скользкая, сукно медленное."
 ],
 "lv": [
 "Легко",
@@ -1887,6 +1961,13 @@
 "Катя",
 "Саша",
 "Директор"
+],
+"hard": "Сильно",
+"hardt": "Быстрее, но не так точно!",
+"df": [
+"Обычная",
+"Скользкая",
+"Медленная"
 ]
 },
 "zh": {
@@ -2010,7 +2091,9 @@
 "对手进攻时，左右拖动你的守门手指。",
 "没有空隙？放下第二只手，让硬币弹过去。",
 "碰到硬币或掉下桌子，就轮到对手。",
-"对手失误后，你可以从原地继续，也可以从头开始。没有空隙时可获得一次自由弹击。"
+"对手失误后，你可以从原地继续，也可以从头开始。没有空隙时可获得一次自由弹击。",
+"每次进攻有1次大力弹。硬币快得多，但准度下降：可能飞向两条虚线之间的任何位置。",
+"不同桌面滑度不同：课桌普通，黑板很滑，毛毡较慢。"
 ],
 "lv": [
 "简单",
@@ -2097,6 +2180,13 @@
 "小丽",
 "小杰",
 "校长"
+],
+"hard": "大力弹",
+"hardt": "更快，但没那么准！",
+"df": [
+"普通",
+"很滑",
+"较慢"
 ]
 }
 }

@@ -1,5 +1,5 @@
 // Flickademy online: the server runs the physics, so nobody can cheat and both players always see the same shot.
-import { H, W, R, GW, VMAX, DT, GOALS, SHOTS, NEED, KM, kickCoins, isFree, makeShot, step, handOK } from './core.js';
+import { H, W, R, GW, VMAX, HARD, HERR, DT, GOALS, SHOTS, NEED, KM, kickCoins, isFree, makeShot, step, handOK } from './core.js';
 
 const TURN_MS = 30000, AWAY_MS = 30000, KEEPER = 430, num = x => typeof x === 'number' && isFinite(x);
 const json = o => new Response(JSON.stringify(o), { headers: { 'content-type': 'application/json' } });
@@ -85,7 +85,7 @@ export class Room {
   start(first) {
     if (this.meta?.ids) this.ctx.storage.deleteAlarm();
     this.first = first; this.again = new Set(); this.kt = this.k = 0;
-    this.G = { score: [0, 0], turn: first, shots: 0, passes: 0, kick: true, c: kickCoins(first), over: false, st: [0, 1].map(() => ({ shots: 0, passes: 0, saves: 0, banks: 0 })) };
+    this.G = { score: [0, 0], turn: first, shots: 0, passes: 0, hu: 0, kick: true, c: kickCoins(first), over: false, st: [0, 1].map(() => ({ shots: 0, passes: 0, saves: 0, banks: 0 })) };
     this.clock(); this.state();
   }
   all(o) { for (const p of this.ps) send(p.ws, o); }
@@ -100,19 +100,22 @@ export class Room {
     if (!G) return;
     if (m.t === 'e' && [0, 1, 2, 3].includes(m.e)) { if (Date.now() - (this.ps[i].et || 0) > 700) { this.ps[i].et = Date.now(); send(foe?.ws, { t: 'e', e: m.e }); } }
     else if (m.t === 'k' && num(m.x) && i !== G.turn) { this.kt = Math.max(-KM, Math.min(KM, m.x)); if (!this.S) { this.k = this.kt; } send(foe?.ws, { t: 'k', x: this.kt }); }
-    else if (m.t === 'aim' && i === G.turn && !this.S) { const w = this.hand(m.w); send(foe?.ws, { t: 'aim', i: [0, 1, 2].includes(m.i) ? m.i : -1, an: num(m.an) ? m.an : 0, v: num(m.v) ? Math.min(VMAX, Math.max(0, m.v)) : 0, w }); }
+    else if (m.t === 'aim' && i === G.turn && !this.S) { const w = this.hand(m.w); send(foe?.ws, { t: 'aim', i: [0, 1, 2].includes(m.i) ? m.i : -1, an: num(m.an) ? m.an : 0, v: num(m.v) ? Math.min(VMAX * HARD, Math.max(0, m.v)) : 0, w }); }
     else if (m.t === 'shot' && i === G.turn && !this.S && !G.over && [0, 1, 2].includes(m.i) && num(m.an) && num(m.v) && m.v > 150) this.shot(m);
     else if (m.t === 're' && i === G.turn && G.re && !this.S && !G.over) { G.re = false; if (m.y) { G.c = kickCoins(G.turn); G.kick = true; } this.clock(); this.all({ t: 'pick', y: m.y ? 1 : 0, g: G, ms: TURN_MS }); }
     else if (m.t === 'again' && G.over && !this.meta?.cup) { this.again.add(this.ps[i].id); send(foe?.ws, { t: 'again' }); if (this.again.size > 1) this.start(1 - this.first); }
   }
   hand(w) { return w && num(w.x) && num(w.y) && num(w.a) ? { x: Math.max(20, Math.min(W - 20, w.x)), y: Math.max(170, Math.min(H - 170, w.y)), a: w.a } : null; }
   shot(m) {
-    const G = this.G, v = Math.min(VMAX, m.v), w = this.hand(m.w); if (w && !handOK(w, G.c)) return;
+    const G = this.G, w = this.hand(m.w); if (w && !handOK(w, G.c)) return;
+    // the power flick: one per attack, faster, and the server decides how far it slips
+    const h = !!m.h && !G.hu && !G.kick, rnd = () => (Math.random() + Math.random() + Math.random()) * 2 / 3 - 1; let v = Math.min(h ? VMAX * HARD : VMAX, m.v), an = m.an;
+    if (h) { an += rnd() * HERR * v / (VMAX * HARD); v *= 1 + rnd() * .06; G.hu = 1; }
     clearTimeout(this.tt); if (G.re) { G.re = false; this.all({ t: 'pick', y: 0, g: G, ms: 0 }); } G.shots++; G.st[G.turn].shots++;
-    const S = this.S = makeShot(G.c, m.i, Math.cos(m.an) * v, Math.sin(m.an) * v, G.turn, G.kick, G.passes >= NEED, w); S.k = this.k;
+    const S = this.S = makeShot(G.c, m.i, Math.cos(an) * v, Math.sin(an) * v, G.turn, G.kick, G.passes >= NEED, w); S.k = this.k;
     let ev = []; const f = x => Math.round(x * 10) / 10;
     S.ev = (k, v, o, n) => { if (k === 'wall' && !S.bk) { S.bk = 1; G.st[G.turn].banks++; } if (k === 'save' && v > 120 && G.passes >= NEED && !S.sv) { S.sv = 1; G.st[1 - G.turn].saves++; } if (ev.length < 12) ev.push(o ? [k, 0, n, f(o.x), f(o.y), f(o.vx), f(o.vy)] : [k, Math.round(v)]); };
-    this.all({ t: 'go', i: m.i, w, v });
+    this.all({ t: 'go', i: m.i, w, v, h });
     const frame = () => { this.all({ t: 'f', p: S.c.flatMap(o => [f(o.x), f(o.y)]), o: S.c.map(o => o.off), k: f(S.k), e: ev }); ev = []; };
     let moving = true;
     this.loop = setInterval(() => {
@@ -123,7 +126,7 @@ export class Room {
     }, 1000 / 30);
   }
   near(S) { const o = S.c[S.i], y = S.p ? H - o.y : o.y, v = S.p ? o.vy : -o.vy; if (o.off || !S.open || S.foul || !(S.pass || S.free) || v < 120 || y > 330) return false; return Math.abs(o.x + o.vx * y / v - W / 2) < GW + 10; }
-  give(kick) { const G = this.G; G.turn = 1 - G.turn; G.shots = G.passes = 0; G.kick = kick; G.re = !kick; this.kt = this.k = 0; if (kick) G.c = kickCoins(G.turn); this.clock(); }
+  give(kick) { const G = this.G; G.turn = 1 - G.turn; G.shots = G.passes = G.hu = 0; G.kick = kick; G.re = !kick; this.kt = this.k = 0; if (kick) G.c = kickCoins(G.turn); this.clock(); }
   finish(S) {
     const G = this.G; this.S = null; let r = '', c = null;
     if (S.goal) { r = 'goal'; if (++G.score[G.turn] >= GOALS) G.over = true; else this.give(true); }

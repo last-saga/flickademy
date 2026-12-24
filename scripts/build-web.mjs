@@ -6,8 +6,8 @@ import { readFileSync, writeFileSync, cpSync, mkdirSync, rmSync } from "node:fs"
 const read = f => readFileSync(f, "utf8"), one = (s, a, b) => { if (s.split(a).length !== 2) throw new Error("expected exactly one: " + a); return s.replace(a, () => b); };
 let s = one(one(read("src/stage.html"), "@@COINS@@", read("src/coins.js")), "@@DESK@@", read("src/deskjs.js"));
 const full = s.slice(s.indexOf("const W=900")), cut = (a, z) => { const i = full.indexOf(a), j = full.indexOf(z, i); if (i < 0 || j < 0) throw new Error("missing: " + a); return full.slice(i, j); };
-writeFileSync("server/core.js", "// Generated from the game: do not edit by hand.\n" + cut("const W=900", "\n") + "\nlet kp=0;\n" + cut("function kickCoins", "\n") + "\n" + cut("const others=", "/* ---------- physics") + cut("function makeShot", "function simulate")
-  + "\nexport { W,H,R,GW,VMAX,DT,GOALS,SHOTS,NEED,KM,kickCoins,isFree,makeShot,step,handOK };\n");
+writeFileSync("server/core.js", "// Generated from the game: do not edit by hand.\n" + cut("const W=900", "\n") + "\nlet kp=0,sf=1;\n" + cut("function kickCoins", "\n") + "\n" + cut("const others=", "/* ---------- physics") + cut("function makeShot", "function simulate")
+  + "\nexport { W,H,R,GW,VMAX,HARD,HERR,DT,GOALS,SHOTS,NEED,KM,kickCoins,isFree,makeShot,step,handOK };\n");
 s = s.replace(/<meta name="claude:search"[^>]*>\n?/, "");
 s = one(s, s.match(/<link href="https:\/\/fonts\.googleapis\.com[^>]*>/)[0], '<link rel="stylesheet" href="fonts/fonts.css">');
 s = one(s, "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js", "three.min.js");

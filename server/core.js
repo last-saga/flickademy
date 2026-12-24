@@ -1,18 +1,18 @@
 // Generated from the game: do not edit by hand.
-const W=900,H=1400,R=38,GW=165,KM=78,KR=22,KX=-14,KY=-165,KT=16,FR=27,FL=48,ACC=900,VMAX=1300,DT=1/240,GOALS=3,SHOTS=7,NEED=2,HL=101,HT=25,PULL=270;
-let kp=0;
+const W=900,H=1400,R=38,GW=165,KM=78,KR=22,KX=-14,KY=-165,KT=16,FR=27,FL=48,ACC=900,VMAX=1300,HARD=1.4,HERR=.16,DT=1/240,GOALS=3,SHOTS=7,NEED=2,HL=101,HT=25,PULL=270;
+let kp=0,sf=1;
 function kickCoins(p){const y=p?230:H-230,s=p?1:-1;return[{x:W/2,y},{x:W/2-R-1,y:y+s*(R*1.74+1)},{x:W/2+R+1,y:y+s*(R*1.74+1)}]}
 const others=i=>[0,1,2].filter(k=>k!==i);
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 function isFree(c,kick){return kick||![0,1,2].some(i=>{const[a,b]=others(i),A=c[a],B=c[b],m={x:(A.x+B.x)/2,y:(A.y+B.y)/2};return dist(A,B)>2*R+14&&Math.abs(side(A,B,c[i]))/(dist(c[i],m)||1)>2*R+8})}
 
-function makeShot(c,i,vx,vy,p,kick,open,w){const[a,b]=others(i);return{w:w||null,k:kp,c:c.map((o,k)=>({x:o.x,y:o.y,vx:k===i?vx:0,vy:k===i?vy:0,off:0})),i,p,free:isFree(c,kick),kick,open,g:[{x:c[a].x,y:c[a].y},{x:c[b].x,y:c[b].y}],pass:false,foul:false,goal:false,fell:false,ev:null}}
+function makeShot(c,i,vx,vy,p,kick,open,w){const[a,b]=others(i);return{w:w||null,k:kp,f:sf,c:c.map((o,k)=>({x:o.x,y:o.y,vx:k===i?vx:0,vy:k===i?vy:0,off:0})),i,p,free:isFree(c,kick),kick,open,g:[{x:c[a].x,y:c[a].y},{x:c[b].x,y:c[b].y}],pass:false,foul:false,goal:false,fell:false,ev:null}}
 const wallDist=(w,p)=>{const u=Math.cos(w.a),v=Math.sin(w.a),k=Math.max(-HL,Math.min(HL,(p.x-w.x)*u+(p.y-w.y)*v)),nx=p.x-w.x-u*k,ny=p.y-w.y-v*k;return{d:Math.hypot(nx,ny),nx,ny}};
 const handOK=(w,c,m=0)=>c.every(o=>wallDist(w,o).d>R+HT+m);
 const side=(a,b,p)=>(b.x-a.x)*(p.y-a.y)-(b.y-a.y)*(p.x-a.x);
 function step(S){let moving=false;
  for(let k=0;k<3;k++){const o=S.c[k];if(o.off)continue;const v=Math.hypot(o.vx,o.vy);if(!v)continue;
-  const nv=Math.max(0,v-ACC*DT);o.vx*=nv/v;o.vy*=nv/v;const q={x:o.x,y:o.y};o.x+=o.vx*DT;o.y+=o.vy*DT;if(nv)moving=true;
+  const nv=Math.max(0,v-ACC*S.f*DT);o.vx*=nv/v;o.vy*=nv/v;const q={x:o.x,y:o.y};o.x+=o.vx*DT;o.y+=o.vy*DT;if(nv)moving=true;
   if(k===S.i&&!S.pass&&!S.foul){const[a,b]=S.g;if(side(a,b,q)*side(a,b,o)<=0&&side(q,o,a)*side(q,o,b)<0)S.pass=true}
   /* the defending fingers */
   const ey=S.p?H:0,dir=S.p?-1:1;
@@ -32,4 +32,4 @@ function step(S){let moving=false;
    if((a===S.i||b===S.i)&&!S.pass&&!S.free)S.foul=true}}
  return moving&&!S.goal}
 
-export { W,H,R,GW,VMAX,DT,GOALS,SHOTS,NEED,KM,kickCoins,isFree,makeShot,step,handOK };
+export { W,H,R,GW,VMAX,HARD,HERR,DT,GOALS,SHOTS,NEED,KM,kickCoins,isFree,makeShot,step,handOK };
