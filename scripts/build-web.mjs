@@ -21,7 +21,7 @@ for (const [dir, html] of [["www", app], ["public", web]]) {
 }
 // docs/ is the public website (GitHub Pages): the same offline game as in the app, next to the privacy and support pages
 writeFileSync("docs/index.html", one(web, '<meta name="viewport"', '<script>window.FK_APP=1</script>\n<meta name="viewport"')
-  .replace("</title>", '</title>\n<meta property="og:title" content="Flickademy"><meta property="og:description" content="Penny football on a school desk"><meta property="og:image" content="https://last-saga.github.io/flickademy/icon-512.png">'));
+  .replace("</title>", '</title>\n<meta property="og:title" content="Flickademy"><meta property="og:description" content="Penny football on a school desk"><meta property="og:image" content="https://flickademy.com/icon-512.png">'));
 rmSync("docs/fonts", { recursive: true, force: true }); cpSync("www/fonts", "docs/fonts", { recursive: true });
 for (const f of ["three.min.js", "langs.json", "hands.json", "wood.jpg", "woodb.jpg", "chalk.jpg", "felt.jpg", "floor.jpg"]) cpSync("www/" + f, "docs/" + f);
 for (const f of ["icon-180.png", "icon-192.png"]) cpSync("docs/" + f, "public/" + f);
