@@ -431,13 +431,16 @@ function placeCam(){const two=G&&G.mode==='two'?1:0;camMode=two;const tilt=two?.
  for(let r=0;r<7;r++){let lo=800,hi=9000;const set=q=>{cam.position.set(0,Math.cos(tilt)*q,ly+Math.sin(tilt)*q);cam.up.set(0,0,-1);cam.lookAt(0,0,ly);cam.updateMatrixWorld()};
   for(let k=0;k<22;k++){d=(lo+hi)/2;set(d);let a=0,t=1e9,b=-1e9;for(const p of pts){const s=project(p[0],p[1],0);a=Math.max(a,Math.abs(s.x-vw/2)/(vw/2));t=Math.min(t,s.y);b=Math.max(b,s.y)}if(a>1||b-t>vis)lo=d;else hi=d}
   const t=project(W/2,-150,0).y,b=project(W/2,H+150,0).y;ly+=((t+b)/2-(TOPH+vis/2))*(H+300)/(b-t)*.9;set(d)}
- pose.p.copy(cam.position);pose.q.copy(cam.quaternion);cam.position.copy(kp0);cam.quaternion.copy(kq);cam.fov=fov;cam.updateProjectionMatrix();cam.updateMatrixWorld()}
+ pose.hw=50*vw/((project(W/2+50,H/2).x-project(W/2-50,H/2).x)||1);pose.p.copy(cam.position);pose.q.copy(cam.quaternion);cam.position.copy(kp0);cam.quaternion.copy(kq);cam.fov=fov;cam.updateProjectionMatrix();cam.updateMatrixWorld()}
 /* the camera glides: low through the classroom behind the menus, over the desk in play, in close on a goal */
 const mt=new THREE.Matrix4(),mp=V3(),mq=new THREE.Quaternion(),ml=V3();let blend=0,zoom=0,shake=0,cut=true;
+/* a coin close to the side leaves a finger little room to pull back: the camera steps back a touch, never while someone is aiming */
+let far=0,farTo=0;
+function stepBack(dt){if(!G||G.over)farTo=0;else if(!run&&!later.length&&!lock&&!isAI())farTo=Math.max(0,Math.min(1,(250-Math.min(...G.c.map(o=>pose.hw-Math.abs(o.x-W/2))))/160));if(!aim&&!grab&&!kg)far+=(farTo-far)*Math.min(1,dt*7);return far}
 function moveCam(dt,now){const m=inMenu();blend=cut?(m?1:0):Math.max(0,Math.min(1,blend+(m?1:-1)*dt*1.15));cut=false;const e=blend*blend*(3-2*blend),a=Math.sin(now/5200)*.34,wide=vw/vh>1;
  mp.set(Math.sin(a)*1500,wide?860:900,Math.cos(a)*1500+(wide?150:420));ml.set(0,wide?60:135,-100);mt.lookAt(mp,ml,V3(0,1,0));mq.setFromRotationMatrix(mt);
  const z=run&&run.goal||G&&celebrate>now?1:0;zoom+=(z-zoom)*Math.min(1,dt*4);shake=Math.max(0,shake-dt*3);
- cam.position.copy(pose.p);if(zoom>.001){tmp.set(0,0,(G&&G.turn?1:-1)*H/2);cam.position.lerp(tmp,zoom*.3)}cam.position.lerp(mp,e);cam.quaternion.copy(pose.q).slerp(mq,e);
+ cam.position.copy(pose.p);if(zoom>.001){tmp.set(0,0,(G&&G.turn?1:-1)*H/2);cam.position.lerp(tmp,zoom*.3)}if(stepBack(dt)>.001)cam.position.add(tmp.set(0,0,1).applyQuaternion(pose.q).multiplyScalar(pose.p.length()*.12*far));cam.position.lerp(mp,e);cam.quaternion.copy(pose.q).slerp(mq,e);
  if(shake){cam.position.x+=Math.sin(now*.09)*shake*14;cam.position.y+=Math.sin(now*.13)*shake*14}
  const f=26+(36-26)*e;if(Math.abs(f-cam.fov)>.001){cam.fov=f;cam.updateProjectionMatrix()}cam.updateMatrixWorld();scene.fog.near=12000-9800*e;scene.fog.far=20000-13600*e;motes.material.opacity=.25+.5*e;motes.rotation.y=now/60000}
 let deskM,edgeM,maps=[],motes,trail=[],celebrate=0;
@@ -515,9 +518,13 @@ cv.onpointerdown=e=>{audio();if(!G||G.over)return;const p=ground(e.clientX,e.cli
  try{cv.setPointerCapture(e.pointerId)}catch{}
  if(G.w&&d>R*1.15){const w=G.w;for(const s of[-1,1])if(Math.hypot(w.x+Math.cos(w.a)*s*HR-p.x,w.y+Math.sin(w.a)*s*HR-p.y)<62){grab={id:e.pointerId,rot:s};return}
   if(wallDist(w,p).d<64){grab={id:e.pointerId,dx:w.x-p.x,dy:w.y-p.y};return}}
- if(b>=0&&hs)msgT=0;if(b>=0)aim={i:b,id:e.pointerId,sx:p.x,sy:p.y,an:0,v:0}};
+ if(b>=0&&hs)msgT=0;if(b>=0)aim={i:b,id:e.pointerId,sx:p.x,sy:p.y,px:e.clientX,py:e.clientY,an:0,v:0}};
+/* near the edge of the screen the pull works as everywhere else, only its last stretch grows so that full power stays in reach */
+function reach(l,e){const dx=e.clientX-aim.px,dy=e.clientY-aim.py,d=Math.hypot(dx,dy);if(d<8)return l;
+ const rx=dx?((dx<0?aim.px:vw-aim.px)-7)/Math.abs(dx):99,ry=dy?((dy<0?aim.py:vh-aim.py)-7)/Math.abs(dy):99,room=Math.max(l,l*Math.min(rx,ry));if(room>=PULL)return l;
+ const k=Math.max(0,(l/room-.6)/.4);return l+(PULL-room)*k*k}
 cv.onpointermove=e=>{const p=ground(e.clientX,e.clientY);if(kg&&e.pointerId===kg.id){kg.x=Math.max(-KM,Math.min(KM,kg.k0+p.x-kg.sx));return}if(grab&&e.pointerId===grab.id&&G.w){if(grab.rot)G.w.a=Math.atan2((p.y-G.w.y)*grab.rot,(p.x-G.w.x)*grab.rot);else{G.w.x=p.x+grab.dx;G.w.y=p.y+grab.dy;clampW(G.w)}return}
- if(!aim||e.pointerId!==aim.id)return;const dx=aim.sx-p.x,dy=aim.sy-p.y,l=Math.hypot(dx,dy);aim.an=Math.atan2(dy,dx);aim.v=l<18?0:Math.sqrt(Math.min(1,l/PULL))*VMAX*(hs?HARD:1)};
+ if(!aim||e.pointerId!==aim.id)return;const dx=aim.sx-p.x,dy=aim.sy-p.y,l=Math.hypot(dx,dy);aim.an=Math.atan2(dy,dx);aim.v=l<18?0:Math.sqrt(Math.min(1,reach(l,e)/PULL))*VMAX*(hs?HARD:1)};
 cv.onpointerup=e=>{if(kg&&e.pointerId===kg.id){kg=null;return}if(grab&&e.pointerId===grab.id){grab=null;return}if(!aim||e.pointerId!==aim.id)return;const a=aim;aim=null;if(a.v<=200)return;if(G.w&&!handOK(G.w,G.c)){say(t('htouch'),1400);return}if(G.mode==='net'){lock=1;tx(NET.room,{t:'shot',i:a.i,an:fa(a.an),v:a.v,h:hs?1:0,w:fw(G.w)});const g=G;setTimeout(()=>{if(G===g&&!run)lock=0},1500);return}shoot(a.i,a.an,a.v,hs)};
 cv.onpointercancel=e=>{if(kg&&kg.id===e.pointerId)kg=null;else aim=grab=null};
 addEventListener('resize',size);
