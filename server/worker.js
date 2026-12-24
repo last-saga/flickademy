@@ -125,16 +125,16 @@ export class Room {
       frame(); if (!moving) { clearInterval(this.loop); this.finish(S); }
     }, 1000 / 30);
   }
-  near(S) { const o = S.c[S.i], y = S.p ? H - o.y : o.y, v = S.p ? o.vy : -o.vy; if (o.off || !S.open || S.foul || !(S.pass || S.free) || v < 120 || y > 330) return false; return Math.abs(o.x + o.vx * y / v - W / 2) < GW + 10; }
+  near(S) { const o = S.c[S.i], y = S.p ? H - o.y : o.y, v = S.p ? o.vy : -o.vy; if (o.off || !S.open || S.hit || !S.pass || v < 120 || y > 330) return false; return Math.abs(o.x + o.vx * y / v - W / 2) < GW + 10; }
   give(kick) { const G = this.G; G.turn = 1 - G.turn; G.shots = G.passes = G.hu = 0; G.kick = kick; G.re = !kick; this.kt = this.k = 0; if (kick) G.c = kickCoins(G.turn); this.clock(); }
   finish(S) {
     const G = this.G; this.S = null; let r = '', c = null;
     if (S.goal) { r = 'goal'; if (++G.score[G.turn] >= GOALS) G.over = true; else this.give(true); }
-    else if (S.fell) { r = S.nog && !S.foul ? 'nog' : 'off'; this.give(true); }
+    else if (S.fell) { r = S.nog || 'off'; this.give(true); }
     else {
       c = G.c = S.c.map(o => ({ x: o.x, y: o.y }));
       if (!S.free && (S.foul || !S.pass)) { r = S.foul ? 'hit' : 'miss'; this.give(false); }
-      else { if (!G.kick) { G.st[G.turn].passes++; if (++G.passes === NEED) r = 'open'; } G.kick = false; if (G.shots >= SHOTS) { r = 'lim'; this.give(false); } else { if (isFree(G.c, false)) r = 'free'; this.clock(); } }
+      else { if (!G.kick && S.pass && !S.hit) { G.st[G.turn].passes++; if (++G.passes === NEED) r = 'open'; } G.kick = false; if (G.shots >= SHOTS) { r = 'lim'; this.give(false); } else { if (isFree(G.c, false)) r = 'free'; this.clock(); } }
     }
     this.all({ t: 'end', r, c, g: G, ms: TURN_MS });
     if (G.over) { clearTimeout(this.tt); this.report(this.ps[G.score[0] > G.score[1] ? 0 : 1].id); }
