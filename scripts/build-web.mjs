@@ -4,7 +4,7 @@
 // and writes server/core.js, the match physics that the server shares with the game.
 import { readFileSync, writeFileSync, cpSync, mkdirSync, rmSync } from "node:fs";
 const read = f => readFileSync(f, "utf8"), one = (s, a, b) => { if (s.split(a).length !== 2) throw new Error("expected exactly one: " + a); return s.replace(a, () => b); };
-let s = one(one(read("src/stage.html"), "@@COINS@@", read("src/coins.js")), "@@DESK@@", read("src/deskjs.js"));
+let s = one(one(one(read("src/stage.html"), "@@COINS@@", read("src/coins.js")), "@@DESK@@", read("src/deskjs.js")), "@@SHARE@@", read("src/share.js"));
 const full = s.slice(s.indexOf("const W=900")), cut = (a, z) => { const i = full.indexOf(a), j = full.indexOf(z, i); if (i < 0 || j < 0) throw new Error("missing: " + a); return full.slice(i, j); };
 writeFileSync("server/core.js", "// Generated from the game: do not edit by hand.\n" + cut("const W=900", "\n") + "\nlet kp=0,sf=1;\n" + cut("function kickCoins", "\n") + "\n" + cut("const others=", "/* ---------- physics") + cut("function makeShot", "function simulate")
   + "\nexport { W,H,R,GW,VMAX,HARD,HERR,DT,GOALS,SHOTS,NEED,KM,kickCoins,isFree,makeShot,step,handOK };\n");
@@ -21,7 +21,7 @@ for (const [dir, html] of [["www", app], ["public", web]]) {
 }
 // docs/ is the public website (GitHub Pages): the same offline game as in the app, next to the privacy and support pages
 writeFileSync("docs/index.html", one(web, '<meta name="viewport"', '<script>window.FK_APP=1</script>\n<meta name="viewport"')
-  .replace("</title>", '</title>\n<meta property="og:title" content="Flickademy"><meta property="og:description" content="Penny football on a school desk"><meta property="og:image" content="https://flickademy.com/icon-512.png">'));
+  .replace("</title>", '</title>\n<meta property="og:title" content="Flickademy"><meta property="og:description" content="Three coins, one school desk. Can you score past the finger?"><meta property="og:url" content="https://flickademy.com/"><meta property="og:type" content="website"><meta property="og:image" content="https://flickademy.com/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">\n<script>if(location.protocol==="http:"&&location.hostname==="flickademy.com")location.protocol="https:"</script>'));
 rmSync("docs/fonts", { recursive: true, force: true }); cpSync("www/fonts", "docs/fonts", { recursive: true });
 for (const f of ["three.min.js", "langs.json", "hands.json", "wood.jpg", "woodb.jpg", "chalk.jpg", "felt.jpg", "floor.jpg"]) cpSync("www/" + f, "docs/" + f);
 for (const f of ["icon-180.png", "icon-192.png"]) cpSync("docs/" + f, "public/" + f);

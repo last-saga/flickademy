@@ -2,7 +2,8 @@
 
 Penny football on a school desk. HTML5 game (three.js) in a Capacitor 8 app, with an online server that is not live yet.
 
-- `src/`: the game (`stage.html` is the page; `coins.js`, `deskjs.js` and `langs.json` go into it)
+- `src/`: the game (`stage.html` is the page; `coins.js`, `deskjs.js`, `share.js` and `langs.json` go into it)
+- `src/share.js`: the picture after a match and the challenge link (`#c=…`), which holds the score and best goal; no server involved
 - `npm run build`: writes `www/` (inside the app: offline, no online play), `public/` (web version for the server) and `server/core.js`
 - `node scripts/fonts.mjs <@fontsource folder>`: run after changing texts, so new letters are in the bundled fonts
 - `server/`, `wrangler.jsonc`: Cloudflare Worker for online matches and cups

@@ -1,7 +1,7 @@
 // Collects the font files the game needs into assets/fonts, so the app loads none from the internet.
 // Run again after changing texts: node scripts/fonts.mjs <folder that holds @fontsource packages>
 import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync } from "node:fs";
-const from = process.argv[2], src = ["stage.html", "coins.js", "deskjs.js", "langs.json"].map(f => readFileSync("src/" + f, "utf8")).join("");
+const from = process.argv[2], src = ["stage.html", "coins.js", "deskjs.js", "share.js", "langs.json"].map(f => readFileSync("src/" + f, "utf8")).join("");
 const used = new Set([...src].map(c => c.codePointAt(0)));
 for (let i = 32; i < 384; i++) used.add(i);            // Latin letters people may type as their name
 for (let i = 0x400; i < 0x460; i++) used.add(i);       // Cyrillic
