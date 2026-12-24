@@ -23,7 +23,7 @@ function pack(D){let s='';const n=(v,b)=>{s+=cl_(Math.round(v)||0,0,2**b-1).toSt
  if(g){g.o.forEach(xy);n((g.k+KM)/KM/2*63,6);n(g.w?1:0,1);if(g.w){xy(g.w);n(((g.w.a%6.2832+6.2832)%6.2832)/6.2832*255,8)}n(g.p.length,4);g.p.forEach(p=>{xy(p);n(p.t*40,9)})}
  const b=new TextEncoder().encode(D.un||'');n(b.length,6);b.forEach(v=>n(v,8));if(D.q)n(D.q,5);while(s.length%6)s+='0';return s.replace(/.{6}/g,c=>ABC[parseInt(c,2)])}
 function unpack(str){try{if(!/^[\w-]{6,260}$/.test(str))return null;const s=[...str].map(c=>ABC.indexOf(c).toString(2).padStart(6,'0')).join('');let at=0;const n=b=>{if(at+b>s.length)throw 0;const v=parseInt(s.slice(at,at+b),2);at+=b;return v},xy=()=>({x:n(10)*2-80,y:n(10)*2-200});
- if(n(3)!==1)return null;const D={lv:n(4),d:n(2),s:[n(2),n(2)],f:n(8),av:n(4),gl:null};if(D.lv>8||D.d>2||D.av>11||D.s[0]===D.s[1]||Math.max(...D.s)!==GOALS)return null;
+ if(n(3)!==1)return null;const D={lv:n(4),d:n(2),s:[n(2),n(2)],f:n(8),av:n(4),gl:null};if(D.lv>8||D.d>3||D.av>11||D.s[0]===D.s[1]||Math.max(...D.s)!==GOALS)return null;
  if(n(1)){const g={o:[xy(),xy()],k:n(6)/63*2*KM-KM,w:null,p:[]};if(n(1)){g.w=xy();g.w.a=n(8)/255*6.2832}for(let c=n(4);c--;){const p=xy();p.t=n(9)/40;g.p.push(p)}if(g.p.length>1&&g.p.every((p,i)=>!i||p.t>=g.p[i-1].t))D.gl=g}
  const b=new Uint8Array(n(6));for(let i=0;i<b.length;i++)b[i]=n(8);D.un=cleanUn(new TextDecoder().decode(b));D.q=at+5<=s.length?n(5):0;if(D.q>QN)D.q=0;return D}catch{return null}}
 const foeOf=lv=>lv>2?rn(lv-3):t('lv')[lv],chWho=c=>c.un||t('frnd');
@@ -41,7 +41,7 @@ function still(w,h,gl,rc,o={}){
  const cs=gl?gl.o:[{x:W/2-170,y:520},{x:W/2+190,y:640}];cs.forEach((p,i)=>{coins3[i].position.set(gx(p.x),.4,gz(p.y));coins3[i].rotation.set(0,.5-i*.9,0)});
  const hero=coins3[2],hs_=hero.scale.x;hero.position.set(gx(end.x)+0,112,-H/2-6);hero.scale.setScalar(1.75);hero.rotation.set(0,0,0);hero.lookAt(C.position);hero.rotateX(Math.PI/2);hero.rotateOnAxis(V3(1,0,.45).normalize(),.42);hero.rotateY(.12);
  handG.visible=true;handG.position.set(0,0,-H/2);handG.rotation.y=0;handK.rotation.y=Math.atan2(-(gl?-gl.k:60)-KX,KT-KY);handG.sleeve.color.set(rc||'#e8b21a');
- const hw=gl&&gl.w;handE.visible=!!hw;if(hw){handE.position.set(gx(hw.x),0,gz(hw.y));handE.rotation.y=-(hw.a+(Math.sin(hw.a)>.02?Math.PI:0));handE.sleeve.color.set('#2456c4')}
+ const hw=gl&&gl.w;handE.visible=!!hw;if(hw){handE.position.set(gx(hw.x),0,gz(hw.y));handE.rotation.y=-(hw.a+(Math.sin(hw.a)>.02?Math.PI:0));handE.sleeve.color.set(mySleeve())}
  goalLine.visible=true;goalLine.position.z=-(H/2-8);
  /* the coin's way as a glowing ribbon lying on the desk, rising into the coin at the end */
  let rib=null;{const Q=P||[prev,end],T0=Q[0].t||0,T1=Q[Q.length-1].t||1,N=90,V=[],K=[],I=[];let px=null;for(let i=0;i<=N;i++){const k=i/N,p=P?wayAt(P,T0+(T1-T0)*k):{x:prev.x+(end.x-prev.x)*k,y:prev.y+(end.y-prev.y)*k},q=P?wayAt(P,T0+(T1-T0)*Math.min(1,k+.02)):end;let dx=q.x-p.x,dy=q.y-p.y,l=Math.hypot(dx,dy);if(l<1e-3){[dx,dy]=px||[0,-1]}else{dx/=l;dy/=l}px=[dx,dy];const wd=10+46*k,up=2+Math.max(0,(k-.9)/.1)**2*34;
@@ -76,7 +76,7 @@ function drawCard(){
  /* numbers */
  ['shots','passes','banks'].forEach((k,i)=>{const x=CW/2+(lang==='ar'?1-i:i-1)*326;g.beginPath();g.roundRect(x-152,1072,304,74,24);g.fillStyle='#fff6e322';g.fill();g.strokeStyle='#fff6e355';g.lineWidth=3;g.stroke();const n=String(G.st[0][k]),s=t('st')[k];let z=32;do{g.font=`800 ${z}px ${FAT()}`;z--}while(g.measureText(s).width>200);const a=g.measureText(s).width;g.font=`800 50px ${FAT()}`;const b=g.measureText(n).width,L=x-(a+b+14)/2,R0=lang==='ar';txt(g,n,R0?L+a+14+b/2:L+b/2,1112,50,120,{c:'#ffd23f'});txt(g,s,R0?L+a/2:L+b+14+a/2,1112,z+1,210,{c:'#fff6e3'})});
  /* the dare */
- g.save();g.translate(CW/2,1240);g.rotate(-.012);box(g,-484,-66,968,136,38,w?grad(g,-66,70,'#ffe978','#ffc928','#ff9f1c'):grad(g,-66,70,'#ff8d6b','#ec4a33','#c42d1c'),12,8);txt(g,t(w?'cw':'cl'),0,-17,66,900,{c:w?'#2b120c':'#fff'});g.direction='ltr';txt(g,'flickademy.com',0,42,38,900,{c:w?'#7a2b08':'#ffe2a0'});g.restore();return c}
+ g.save();g.translate(CW/2,1240);g.rotate(-.012);box(g,-484,-66,968,136,38,w?grad(g,-66,70,'#ffe978','#ffc928','#ff9f1c'):grad(g,-66,70,'#ff8d6b','#ec4a33','#c42d1c'),12,8);txt(g,t(w?'cw':'cl'),0,-17,66,900,{c:w?'#2b120c':'#fff'});g.direction='ltr';txt(g,'flickademy.com',0,42,38,900,{c:w?'#7a2b08':'#ffe2a0'});g.restore();drawFrame(g);return c}
 async function makeCard(){const g0=G;card=null;if(!ready3||!G||!G.over||G.mode==='two')return;
  await Promise.race([Promise.all([document.fonts.load("40px 'Luckiest Guy'",'FLICKADEMY'),document.fonts.load('800 40px '+FAT(),['cw','cl','zero','beat'].map(k=>String(t(k))).join('')+line(quip)+Object.values(t('st')).join('')+t('lv').join('')+t('rn').join('')+myUn+'0123')]),new Promise(r=>setTimeout(r,2500))]).catch(()=>0);if(G!==g0)return;
  const D=mine(),w=D.s[0]>D.s[1],url=(APP?SITE:location.hostname==='flickademy.com'?SITE:location.href.split('#')[0])+'#c='+pack(D),msg=t(w?'mw':'ml')(D.s.join('-'));

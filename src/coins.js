@@ -1,7 +1,7 @@
 /* ---------- coins: real values, metals and two-tone builds; the drawings on them are our own ---------- */
 const cG='#ffc23a',cS='#e6ebf0',cC='#e2814c',cB='#eeb44e',cA='#c9d2db';
 /* three coins worth 1 each. Every currency has its own enamel colour and big sign, so they can be told apart on a phone */
-const CSETS=[['try',cG,'#d3202c','#fff4dc','₺'],['eur',cG,'#1f4fc0','#ffd84a','€'],['usd',cS,'#1f8a4c','#f4fff0','$'],['gbp',cG,'#5f2b91','#ffe9a8','£'],['brl',cS,'#ffd21f','#0b7a3b','R$'],['mxn',cS,'#d42f86','#fff0f7','$'],['rub',cS,'#58aee8','#ffffff','₽'],['sar',cG,'#fbf6e6','#00401f','SR'],['cny',cC,'#ffbf2e','#b3121d','元'],['jpy',cA,'#ffffff','#a80010','円'],['inr',cS,'#ff8a1c','#26307a','₹'],['krw',cA,'#17306f','#ffffff','₩'],['fl',cC,'#2b120c','#ffc928','✦']].map(([k,r,m,ink,s])=>({k,r,m,ink,s}));
+const CSETS=[['try',cG,'#d3202c','#fff4dc','₺'],['eur',cG,'#1f4fc0','#ffd84a','€'],['usd',cS,'#1f8a4c','#f4fff0','$'],['gbp',cG,'#5f2b91','#ffe9a8','£'],['brl',cS,'#ffd21f','#0b7a3b','R$'],['mxn',cS,'#d42f86','#fff0f7','$'],['rub',cS,'#58aee8','#ffffff','₽'],['sar',cG,'#fbf6e6','#00401f','SR'],['cny',cC,'#ffbf2e','#b3121d','元'],['jpy',cA,'#ffffff','#a80010','円'],['inr',cS,'#ff8a1c','#26307a','₹'],['krw',cA,'#17306f','#ffffff','₩'],['fl',cC,'#2b120c','#ffc928','✦'],['gold',cG,'#ffb400','#7a3d00','★'],['heart',cS,'#ff4f9a','#fff2f8','♥\ufe0e'],['moon',cA,'#1c1452','#ffe45c','☾'],['king',cG,'#0d8f86','#fff0a8','♛']].map(([k,r,m,ink,s])=>({k,r,m,ink,s}));
 /* the coin's name in the player's language, in the order of CSETS */
 const CNAME={tr:'Türk Lirası|Euro|Amerikan Doları|İngiliz Sterlini|Brezilya Reali|Meksika Pesosu|Rus Rublesi|Suudi Riyali|Çin Yuanı|Japon Yeni|Hindistan Rupisi|Güney Kore Wonu',
  en:'Turkish Lira|Euro|US Dollar|British Pound|Brazilian Real|Mexican Peso|Russian Ruble|Saudi Riyal|Chinese Yuan|Japanese Yen|Indian Rupee|South Korean Won',
@@ -15,10 +15,10 @@ const CNAME={tr:'Türk Lirası|Euro|Amerikan Doları|İngiliz Sterlini|Brezilya 
  ja:'トルコリラ|ユーロ|米ドル|英ポンド|ブラジルレアル|メキシコペソ|ロシアルーブル|サウジリヤル|中国元|日本円|インドルピー|韓国ウォン',
  hi:'तुर्की लीरा|यूरो|अमेरिकी डॉलर|ब्रिटिश पाउंड|ब्राज़ीली रियाल|मेक्सिकन पेसो|रूसी रूबल|सऊदी रियाल|चीनी युआन|जापानी येन|भारतीय रुपया|कोरियाई वॉन',
  ko:'튀르키예 리라|유로|미국 달러|영국 파운드|브라질 헤알|멕시코 페소|러시아 루블|사우디 리얄|중국 위안|일본 엔|인도 루피|대한민국 원'};
-const cName=k=>(CNAME[lang]||CNAME.en).split('|')[CSETS.findIndex(c=>c.k===k)]||'Flickademy',cOne=()=>lang==='ar'?'١':'1',cFull=k=>k==='fl'?'Flickademy':cOne()+' '+cName(k);
+const cName=k=>(CNAME[lang]||CNAME.en).split('|')[CSETS.findIndex(c=>c.k===k)]||'Flickademy',cOne=()=>lang==='ar'?'١':'1',cFull=k=>k==='fl'||PCOIN.includes(k)?'Flickademy':cOne()+' '+cName(k);
 const CLANG={tr:'try',en:'usd',es:'eur',pt:'brl',fr:'eur',de:'eur',ru:'rub',ar:'sar',zh:'cny',ja:'jpy',hi:'inr',ko:'krw'},coinSet=k=>CSETS.find(c=>c.k===k)||CSETS[0];
 let coinKey=store.get('coin','auto'),coinM=[];
-function faceTex({k,r:rim,m:mid,ink,s:sign}){if(k==='sar'&&lang==='ar')sign='ر.س';const S=512,RM=182,mk=()=>{const c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');return[c,g]},F=getComputedStyle(document.documentElement).getPropertyValue('--fat'),name=cFull(k).toLocaleUpperCase(lang),joined=lang==='ar'||lang==='hi';
+function faceTex({k,r:rim,m:mid,ink,s:sign}){if(k==='sar'&&lang==='ar')sign='ر.س';const S=512,RM=182,mk=()=>{const c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');return[c,g]},F=getComputedStyle(document.documentElement).getPropertyValue('--fat'),name=cFull(k)==='Flickademy'?'FLICKADEMY':cFull(k).toLocaleUpperCase(lang),joined=lang==='ar'||lang==='hi';
  /* sign in the enamel, name round the metal rim; scripts whose letters join stay straight, under the sign */
  const word=g=>{g.textAlign='center';g.textBaseline='middle';if(joined){let z=60;do{g.font=`800 ${z}px ${F}`;z-=2}while(g.measureText(name).width>268);g.fillText(name,0,112);return 0}
   let z=52,w,L=[...name],sum=()=>w.reduce((a,b)=>a+b,0);do{g.font=`800 ${z}px ${F}`;w=L.map(q=>g.measureText(q).width+3);z-=1}while(sum()>216*5.2);const tot=sum()/216;let a=-tot/2;L.forEach((q,i)=>{const h=w[i]/216;g.save();g.rotate(a+h/2);g.fillText(q,0,-215);g.restore();a+=h});return tot},

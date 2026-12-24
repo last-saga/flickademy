@@ -87,7 +87,8 @@
 "dn": [
 "مقعد المدرسة",
 "السبورة",
-"جوخ أزرق"
+"جوخ أزرق",
+"طاولة الليل"
 ],
 "need": "اهزم {n} منافسين",
 "sel": "مختارة",
@@ -215,7 +216,8 @@
 "df": [
 "عادية",
 "زلقة",
-"بطيئة"
+"بطيئة",
+"عادية"
 ],
 "chal": "تحدَّ صديقًا",
 "shr": "مشاركة",
@@ -249,7 +251,17 @@
 "هذه المرة لي!",
 "هل نبدأ؟",
 "تهانينا!"
-]
+],
+"pk": "حزمة المدرسة",
+"pkd": "٤ عملات خاصة وطاولة ليلية و٥ ألوان للكم و٣ إطارات للبطاقة. ادفع مرة واحدة وتبقى لك دائمًا. تغيّر الشكل فقط ولا تغيّر اللعب.",
+"buy": "شراء · {n}",
+"rst": "استعادة الشراء",
+"ownd": "حزمة المدرسة أصبحت لك!",
+"slv": "لون الكم",
+"frm": "إطار البطاقة",
+"pfail": "لم يكتمل الشراء.",
+"pnone": "لا يوجد شراء لاستعادته.",
+"pload": "جارٍ الاتصال بالمتجر…"
 },
 "de": {
 "younick": "Dein Spitzname",
@@ -339,7 +351,8 @@
 "dn": [
 "Schulbank",
 "Tafel",
-"Blauer Filz"
+"Blauer Filz",
+"Sternentisch"
 ],
 "need": "Besiege {n} Gegner",
 "sel": "Gewählt",
@@ -467,7 +480,8 @@
 "df": [
 "Normal",
 "Rutschig",
-"Langsam"
+"Langsam",
+"Normal"
 ],
 "chal": "Freund herausfordern",
 "shr": "Teilen",
@@ -501,7 +515,17 @@
 "Diesmal gewinne ich!",
 "Bist du bereit?",
 "Glückwunsch!"
-]
+],
+"pk": "Schulpaket",
+"pkd": "4 besondere Münzen, ein Sternentisch, 5 Ärmelfarben und 3 Kartenrahmen. Einmal zahlen, für immer behalten. Ändert nur das Aussehen, nie das Spiel.",
+"buy": "Kaufen · {n}",
+"rst": "Kauf wiederherstellen",
+"ownd": "Das Schulpaket gehört dir!",
+"slv": "Ärmel",
+"frm": "Kartenrahmen",
+"pfail": "Der Kauf wurde nicht abgeschlossen.",
+"pnone": "Kein Kauf zum Wiederherstellen gefunden.",
+"pload": "Verbindung zum Store…"
 },
 "es": {
 "younick": "Tu apodo",
@@ -591,7 +615,8 @@
 "dn": [
 "Pupitre",
 "Pizarra",
-"Fieltro azul"
+"Fieltro azul",
+"Pupitre nocturno"
 ],
 "need": "Vence a {n} rivales",
 "sel": "Elegida",
@@ -719,7 +744,8 @@
 "df": [
 "Normal",
 "Resbala",
-"Lenta"
+"Lenta",
+"Normal"
 ],
 "chal": "Retar a un amigo",
 "shr": "Compartir",
@@ -753,7 +779,17 @@
 "¡Esta es mía!",
 "¿Listo?",
 "¡Felicidades!"
-]
+],
+"pk": "Paquete escolar",
+"pkd": "4 monedas especiales, un pupitre nocturno, 5 colores de manga y 3 marcos de tarjeta. Paga una vez y es tuyo para siempre. Solo cambia el aspecto, nunca el juego.",
+"buy": "Comprar · {n}",
+"rst": "Restaurar compra",
+"ownd": "¡El paquete escolar es tuyo!",
+"slv": "Manga",
+"frm": "Marco de tarjeta",
+"pfail": "La compra no se completó.",
+"pnone": "No hay ninguna compra que restaurar.",
+"pload": "Conectando con la tienda…"
 },
 "fr": {
 "younick": "Ton surnom",
@@ -843,7 +879,8 @@
 "dn": [
 "Pupitre",
 "Tableau",
-"Feutre bleu"
+"Feutre bleu",
+"Table étoilée"
 ],
 "need": "Bats {n} rivaux",
 "sel": "Choisie",
@@ -971,7 +1008,8 @@
 "df": [
 "Normale",
 "Glissante",
-"Lente"
+"Lente",
+"Normale"
 ],
 "chal": "Défier un ami",
 "shr": "Partager",
@@ -1005,7 +1043,17 @@
 "Celle-ci est pour moi !",
 "On y va ?",
 "Bravo !"
-]
+],
+"pk": "Pack école",
+"pkd": "4 pièces spéciales, une table étoilée, 5 couleurs de manche et 3 cadres de carte. Un seul paiement, à toi pour toujours. Seul le style change, jamais le jeu.",
+"buy": "Acheter · {n}",
+"rst": "Restaurer l’achat",
+"ownd": "Le pack école est à toi !",
+"slv": "Manche",
+"frm": "Cadre de carte",
+"pfail": "L’achat n’a pas abouti.",
+"pnone": "Aucun achat à restaurer.",
+"pload": "Connexion à la boutique…"
 },
 "hi": {
 "younick": "तुम्हारा उपनाम",
@@ -1095,7 +1143,8 @@
 "dn": [
 "स्कूल की मेज़",
 "ब्लैकबोर्ड",
-"नीला कपड़ा"
+"नीला कपड़ा",
+"रात वाली मेज़"
 ],
 "need": "{n} को हराओ",
 "sel": "चुनी हुई",
@@ -1223,7 +1272,8 @@
 "df": [
 "सामान्य",
 "फिसलन",
-"धीमी"
+"धीमी",
+"सामान्य"
 ],
 "chal": "दोस्त को चुनौती दो",
 "shr": "शेयर करो",
@@ -1257,7 +1307,17 @@
 "इस बार मेरी बारी!",
 "तैयार हो?",
 "बधाई हो!"
-]
+],
+"pk": "स्कूल पैक",
+"pkd": "4 ख़ास सिक्के, रात वाली मेज़, आस्तीन के 5 रंग और कार्ड के 3 फ़्रेम। एक बार भुगतान, हमेशा के लिए तुम्हारा। सिर्फ़ रूप बदलता है, खेल नहीं।",
+"buy": "ख़रीदो · {n}",
+"rst": "ख़रीद वापस लाओ",
+"ownd": "स्कूल पैक तुम्हारा हुआ!",
+"slv": "आस्तीन का रंग",
+"frm": "कार्ड का फ़्रेम",
+"pfail": "ख़रीद पूरी नहीं हुई।",
+"pnone": "वापस लाने के लिए कोई ख़रीद नहीं मिली।",
+"pload": "स्टोर से जुड़ रहे हैं…"
 },
 "ja": {
 "younick": "ニックネーム",
@@ -1347,7 +1407,8 @@
 "dn": [
 "学校の机",
 "黒板",
-"青いフェルト"
+"青いフェルト",
+"星空の机"
 ],
 "need": "{n}人に勝つ",
 "sel": "使用中",
@@ -1475,7 +1536,8 @@
 "df": [
 "ふつう",
 "よくすべる",
-"おそい"
+"おそい",
+"ふつう"
 ],
 "chal": "友だちに挑戦",
 "shr": "シェア",
@@ -1509,7 +1571,17 @@
 "今度は勝つよ！",
 "準備はいい？",
 "おめでとう！"
-]
+],
+"pk": "スクールパック",
+"pkd": "特別なコイン4種、星空の机、そでの色5色、カードのフレーム3種。一度の購入でずっと使えます。見た目だけが変わり、ゲームの有利不利はありません。",
+"buy": "購入 · {n}",
+"rst": "購入を復元",
+"ownd": "スクールパックを手に入れた！",
+"slv": "そでの色",
+"frm": "カードのフレーム",
+"pfail": "購入は完了しませんでした。",
+"pnone": "復元できる購入はありません。",
+"pload": "ストアに接続中…"
 },
 "ko": {
 "younick": "내 별명",
@@ -1599,7 +1671,8 @@
 "dn": [
 "학교 책상",
 "칠판",
-"파란 펠트"
+"파란 펠트",
+"별밤 책상"
 ],
 "need": "{n}명 이기기",
 "sel": "사용 중",
@@ -1727,7 +1800,8 @@
 "df": [
 "보통",
 "미끄러움",
-"느림"
+"느림",
+"보통"
 ],
 "chal": "친구에게 도전",
 "shr": "공유하기",
@@ -1761,7 +1835,17 @@
 "이번엔 내 차례야!",
 "준비됐어?",
 "축하해!"
-]
+],
+"pk": "스쿨 팩",
+"pkd": "특별 동전 4개, 별밤 책상, 소매 색 5가지, 카드 테두리 3가지. 한 번 결제하면 계속 쓸 수 있어요. 모양만 바뀌고 게임은 그대로예요.",
+"buy": "구매 · {n}",
+"rst": "구매 복원",
+"ownd": "스쿨 팩이 생겼어요!",
+"slv": "소매 색",
+"frm": "카드 테두리",
+"pfail": "구매가 완료되지 않았어요.",
+"pnone": "복원할 구매가 없어요.",
+"pload": "스토어에 연결 중…"
 },
 "pt": {
 "younick": "Seu apelido",
@@ -1851,7 +1935,8 @@
 "dn": [
 "Carteira",
 "Lousa",
-"Feltro azul"
+"Feltro azul",
+"Mesa noturna"
 ],
 "need": "Vença {n} rivais",
 "sel": "Escolhida",
@@ -1979,7 +2064,8 @@
 "df": [
 "Normal",
 "Desliza",
-"Lenta"
+"Lenta",
+"Normal"
 ],
 "chal": "Desafiar um amigo",
 "shr": "Compartilhar",
@@ -2013,7 +2099,17 @@
 "Essa é minha!",
 "Tudo pronto?",
 "Parabéns!"
-]
+],
+"pk": "Pacote escolar",
+"pkd": "4 moedas especiais, uma mesa noturna, 5 cores de manga e 3 molduras de cartão. Pague uma vez e é seu para sempre. Só muda o visual, nunca o jogo.",
+"buy": "Comprar · {n}",
+"rst": "Restaurar compra",
+"ownd": "O pacote escolar é seu!",
+"slv": "Manga",
+"frm": "Moldura do cartão",
+"pfail": "A compra não foi concluída.",
+"pnone": "Nenhuma compra para restaurar.",
+"pload": "Conectando à loja…"
 },
 "ru": {
 "younick": "Твоё прозвище",
@@ -2103,7 +2199,8 @@
 "dn": [
 "Парта",
 "Школьная доска",
-"Синее сукно"
+"Синее сукно",
+"Ночная парта"
 ],
 "need": "Победи соперников: {n}",
 "sel": "Выбрано",
@@ -2231,7 +2328,8 @@
 "df": [
 "Обычная",
 "Скользкая",
-"Медленная"
+"Медленная",
+"Обычная"
 ],
 "chal": "Бросить вызов",
 "shr": "Поделиться",
@@ -2265,7 +2363,17 @@
 "Эта игра за мной!",
 "Начнём?",
 "Поздравляю!"
-]
+],
+"pk": "Школьный набор",
+"pkd": "4 особые монеты, ночная парта, 5 цветов рукава и 3 рамки для карточки. Заплати один раз, и он твой навсегда. Меняется только вид, а не игра.",
+"buy": "Купить · {n}",
+"rst": "Восстановить покупку",
+"ownd": "Школьный набор твой!",
+"slv": "Рукав",
+"frm": "Рамка карточки",
+"pfail": "Покупка не завершена.",
+"pnone": "Покупок для восстановления нет.",
+"pload": "Подключаемся к магазину…"
 },
 "zh": {
 "younick": "你的昵称",
@@ -2355,7 +2463,8 @@
 "dn": [
 "木课桌",
 "黑板",
-"蓝色绒布"
+"蓝色绒布",
+"星空课桌"
 ],
 "need": "击败{n}位对手",
 "sel": "已选",
@@ -2483,7 +2592,8 @@
 "df": [
 "普通",
 "很滑",
-"较慢"
+"较慢",
+"普通"
 ],
 "chal": "向朋友挑战",
 "shr": "分享",
@@ -2517,6 +2627,16 @@
 "这次我赢定了！",
 "准备好了吗？",
 "恭喜！"
-]
+],
+"pk": "校园礼包",
+"pkd": "4 枚特别硬币、星空课桌、5 种袖子颜色和 3 种卡片边框。一次购买，永久拥有。只改变外观，不影响比赛。",
+"buy": "购买 · {n}",
+"rst": "恢复购买",
+"ownd": "校园礼包是你的了！",
+"slv": "袖子颜色",
+"frm": "卡片边框",
+"pfail": "购买未完成。",
+"pnone": "没有可恢复的购买。",
+"pload": "正在连接商店…"
 }
 }
