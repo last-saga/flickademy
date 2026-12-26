@@ -6,7 +6,7 @@ const others=i=>[0,1,2].filter(k=>k!==i);
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 function isFree(c,kick){return kick||![0,1,2].some(i=>{const[a,b]=others(i),A=c[a],B=c[b],m={x:(A.x+B.x)/2,y:(A.y+B.y)/2};return dist(A,B)>2*R+14&&Math.abs(side(A,B,c[i]))/(dist(c[i],m)||1)>2*R+8})}
 
-function makeShot(c,i,vx,vy,p,kick,open,w){const[a,b]=others(i);return{w:w||null,k:kp,f:sf,c:c.map((o,k)=>({x:o.x,y:o.y,vx:k===i?vx:0,vy:k===i?vy:0,off:0})),i,p,free:isFree(c,kick),kick,open,g:[{x:c[a].x,y:c[a].y},{x:c[b].x,y:c[b].y}],pass:false,hit:false,foul:false,goal:false,fell:false,ev:null}}
+function makeShot(c,i,vx,vy,p,kick,open,w){const[a,b]=others(i);return{w:w||null,k:kp,y0:c[i].y,f:sf,c:c.map((o,k)=>({x:o.x,y:o.y,vx:k===i?vx:0,vy:k===i?vy:0,off:0})),i,p,free:isFree(c,kick),kick,open,g:[{x:c[a].x,y:c[a].y},{x:c[b].x,y:c[b].y}],pass:false,hit:false,foul:false,goal:false,fell:false,ev:null}}
 const wallDist=(w,p)=>{const u=Math.cos(w.a),v=Math.sin(w.a),k=Math.max(-HL,Math.min(HL,(p.x-w.x)*u+(p.y-w.y)*v)),nx=p.x-w.x-u*k,ny=p.y-w.y-v*k;return{d:Math.hypot(nx,ny),nx,ny}};
 const handOK=(w,c,m=0)=>c.every(o=>wallDist(w,o).d>R+HT+m);
 const side=(a,b,p)=>(b.x-a.x)*(p.y-a.y)-(b.y-a.y)*(p.x-a.x);
