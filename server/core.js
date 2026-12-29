@@ -7,7 +7,7 @@ const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 function isFree(c,kick){return kick||![0,1,2].some(i=>{const[a,b]=others(i),A=c[a],B=c[b],m={x:(A.x+B.x)/2,y:(A.y+B.y)/2};return dist(A,B)>2*R+14&&Math.abs(side(A,B,c[i]))/(dist(c[i],m)||1)>2*R+8})}
 
 function makeShot(c,i,vx,vy,p,kick,open,w){const[a,b]=others(i);return{w:w||null,k:kp,y0:c[i].y,f:sf,c:c.map((o,k)=>({x:o.x,y:o.y,vx:k===i?vx:0,vy:k===i?vy:0,off:0})),i,p,free:isFree(c,kick),kick,open,g:[{x:c[a].x,y:c[a].y},{x:c[b].x,y:c[b].y}],pass:false,hit:false,foul:false,goal:false,fell:false,ev:null}}
-const wallDist=(w,p)=>{const u=Math.cos(w.a),v=Math.sin(w.a),k=Math.max(-HL,Math.min(HL,(p.x-w.x)*u+(p.y-w.y)*v)),nx=p.x-w.x-u*k,ny=p.y-w.y-v*k;return{d:Math.hypot(nx,ny),nx,ny}};
+const wallDist=(w,p)=>{const u=Math.cos(w.a),v=Math.sin(w.a),l=w.l||HL,k=Math.max(-l,Math.min(l,(p.x-w.x)*u+(p.y-w.y)*v)),nx=p.x-w.x-u*k,ny=p.y-w.y-v*k;return{d:Math.hypot(nx,ny),nx,ny}};
 const handOK=(w,c,m=0)=>c.every(o=>wallDist(w,o).d>R+HT+m);
 const side=(a,b,p)=>(b.x-a.x)*(p.y-a.y)-(b.y-a.y)*(p.x-a.x);
 function step(S){let moving=false;
@@ -22,6 +22,8 @@ function step(S){let moving=false;
   if(S.p?o.y>H-90:o.y<90){const m=S.p?-1:1,ax=W/2+KX*m,ay=S.p?H-KY:KY,bx=W/2+S.k,by=S.p?H-KT:KT,ux=bx-ax,uy=by-ay,t=Math.max(0,Math.min(1,((o.x-ax)*ux+(o.y-ay)*uy)/(ux*ux+uy*uy))),dx=o.x-ax-ux*t,dy=o.y-ay-uy*t,d=Math.hypot(dx,dy);
    if(d<R+KR&&d>0){const nx=dx/d,ny=dy/d,vn=o.vx*nx+o.vy*ny;o.x+=nx*(R+KR-d);o.y+=ny*(R+KR-d);if(vn<0){o.vx-=1.6*vn*nx;o.vy-=1.6*vn*ny;if(k===S.i)S.saved=true;S.ev&&S.ev('save',-vn)}}}
   if(S.w){const q=wallDist(S.w,o);if(q.d<R+HT&&q.d>0){const nx=q.nx/q.d,ny=q.ny/q.d,vn=o.vx*nx+o.vy*ny;o.x+=nx*(R+HT-q.d);o.y+=ny*(R+HT-q.d);if(vn<0){o.vx-=1.82*vn*nx;o.vy-=1.82*vn*ny;S.ev&&S.ev('wall',-vn)}}}
+  /* things lying on the desk in the puzzles: they stay where they are, and touching them is no foul */
+  if(S.b)for(const w of S.b){const q=wallDist(w,o),r=R+w.t;if(q.d<r&&q.d>0){const nx=q.nx/q.d,ny=q.ny/q.d,vn=o.vx*nx+o.vy*ny;o.x+=nx*(r-q.d);o.y+=ny*(r-q.d);if(vn<0){o.vx-=1.7*vn*nx;o.vy-=1.7*vn*ny;S.ev&&S.ev('block',-vn)}}}
   if(o.x<0||o.x>W||o.y<0||o.y>H){o.off=1;const inG=(S.p?o.y>H:o.y<0)&&Math.abs(o.x-W/2)<GW;
    if(inG&&k===S.i&&S.open&&S.pass&&!S.hit)S.goal=true;else{S.fell=true;if(inG&&k===S.i)S.nog=S.hit?'hit':S.open?'miss':'nog'}
    S.ev&&S.ev(S.goal?'goal':'fall',0,o,k)}

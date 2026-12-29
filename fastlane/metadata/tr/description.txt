@@ -19,6 +19,6 @@ OYUNDA NELER VAR
 • Ülkelerin paraları: lira, euro, dolar, sterlin, yen ve dahası
 • Diline göre değişen sıra yazıları ve çizimleri
 
-İnternetsiz oynanır. Hesap ve reklam yok. 12 dilde oynanabilir. Adın ve sonuçların cihazında kalır.
+İnternetsiz oynanır. Hesap ve reklam yok. 13 dilde oynanabilir. Adın ve sonuçların cihazında kalır.
 
 Gizlilik politikası: https://last-saga.github.io/flickademy/privacy.html

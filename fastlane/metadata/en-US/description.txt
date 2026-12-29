@@ -19,6 +19,6 @@ WHAT IS INSIDE
 • Coins from many countries: lira, euro, dollar, pound, yen and more
 • Desk scribbles that change with your language
 
-Works offline. No account, no ads. Playable in 12 languages. Your name and results stay on your device.
+Works offline. No account, no ads. Playable in 13 languages. Your name and results stay on your device.
 
 Privacy policy: https://last-saga.github.io/flickademy/privacy.html
