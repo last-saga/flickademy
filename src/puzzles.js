@@ -19,7 +19,7 @@ let zw=null;
 function zWin(){const z=G.z,s=G.hint&&z!==0?1:G.tries?G.tries<3?2:1:3;zw={z,s,n:G.tries+1,got:-1};
  if(z==='d'){if(!zToday()){zd={d:zday(),s,n:G.tries+1,k:zd.d===zday()-1?zd.k+1:1};store.set('zd',JSON.stringify(zd))}}
  else{const j=Math.floor(z/6),was=zOpen(j);zs[z]=Math.max(zs[z],s);store.set('z',zs.join(''));if(!was&&zOpen(j)){zw.got=j;setTimeout(()=>{cheer();buzz([30,60,30,60,160])},350)}}
- show('zwin')}
+ show('zwin');if(zw.got>=0)askReview('zwin')}
 const stars=(n,c='')=>`<span class="strs ${c}" role="img" aria-label="${n}/3">${[0,1,2].map(i=>`<svg viewBox="0 0 24 24" class="${i<n?'on':''}" style="--i:${i}"><path d="M12 2l3 6.500 7 .900-5.200 4.900 1.400 7L12 17.800 5.800 21.300l1.400-7L2 9.400l7-.900z"/></svg>`).join('')}</span>`;
 /* a lost coin: a dark shape with a question mark until its drawer is open */
 const lostCoin=(j,on,big='')=>{const c=CSETS.find(c=>c.k===LOST[j]);return on?`<i class="lc ${big}" style="background:radial-gradient(circle at 35% 28%,#fff8,transparent 42%),${c.m};border-color:${c.r};color:${c.ink}"><svg viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="${c.d}"/></svg></i>`:`<i class="lc no ${big}">?</i>`};

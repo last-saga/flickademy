@@ -317,7 +317,8 @@
 ],
 "slv": "لون الكم",
 "opn": "جديد: {n}!",
-"cuplk": "أكمل أولًا: {n}"
+"cuplk": "أكمل أولًا: {n}",
+"rate": "قيّم اللعبة"
 },
 "de": {
 "younick": "Dein Spitzname",
@@ -637,7 +638,8 @@
 ],
 "slv": "Ärmelfarbe",
 "opn": "Neu: {n}!",
-"cuplk": "Erst {n} beenden"
+"cuplk": "Erst {n} beenden",
+"rate": "Spiel bewerten"
 },
 "es": {
 "younick": "Tu apodo",
@@ -957,7 +959,8 @@
 ],
 "slv": "Color de manga",
 "opn": "¡Nuevo: {n}!",
-"cuplk": "Termina antes: {n}"
+"cuplk": "Termina antes: {n}",
+"rate": "Valorar el juego"
 },
 "fr": {
 "younick": "Ton surnom",
@@ -1277,7 +1280,8 @@
 ],
 "slv": "Couleur de manche",
 "opn": "Nouveau : {n} !",
-"cuplk": "Termine d'abord : {n}"
+"cuplk": "Termine d'abord : {n}",
+"rate": "Noter le jeu"
 },
 "hi": {
 "younick": "तुम्हारा उपनाम",
@@ -1597,7 +1601,8 @@
 ],
 "slv": "आस्तीन का रंग",
 "opn": "नया: {n}!",
-"cuplk": "पहले {n} पूरा करो"
+"cuplk": "पहले {n} पूरा करो",
+"rate": "गेम को रेट करो"
 },
 "ja": {
 "younick": "ニックネーム",
@@ -1917,7 +1922,8 @@
 ],
 "slv": "そでの色",
 "opn": "新登場：{n}！",
-"cuplk": "先に{n}をクリア"
+"cuplk": "先に{n}をクリア",
+"rate": "ゲームを評価"
 },
 "ko": {
 "younick": "내 별명",
@@ -2237,7 +2243,8 @@
 ],
 "slv": "소매 색",
 "opn": "새로 열림: {n}!",
-"cuplk": "먼저 {n} 끝내기"
+"cuplk": "먼저 {n} 끝내기",
+"rate": "게임 평가하기"
 },
 "pt": {
 "younick": "Seu apelido",
@@ -2557,7 +2564,8 @@
 ],
 "slv": "Cor da manga",
 "opn": "Novo: {n}!",
-"cuplk": "Termine antes: {n}"
+"cuplk": "Termine antes: {n}",
+"rate": "Avaliar o jogo"
 },
 "ru": {
 "younick": "Твоё прозвище",
@@ -2877,7 +2885,8 @@
 ],
 "slv": "Цвет рукава",
 "opn": "Новое: {n}!",
-"cuplk": "Сначала пройди: {n}"
+"cuplk": "Сначала пройди: {n}",
+"rate": "Оценить игру"
 },
 "zh": {
 "younick": "你的昵称",
@@ -3197,7 +3206,8 @@
 ],
 "slv": "袖子颜色",
 "opn": "新解锁：{n}！",
-"cuplk": "先完成{n}"
+"cuplk": "先完成{n}",
+"rate": "给游戏评分"
 },
 "id": {
 "hard": "Tembakan keras",
@@ -3516,6 +3526,7 @@
 ],
 "slv": "Warna lengan",
 "opn": "Baru: {n}!",
-"cuplk": "Selesaikan dulu {n}"
+"cuplk": "Selesaikan dulu {n}",
+"rate": "Beri nilai gim"
 }
 }
