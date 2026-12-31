@@ -208,7 +208,19 @@
 "عمر",
 "سارة",
 "يوسف",
-"المدير"
+"المدير",
+"خالد",
+"ليلى",
+"حسن",
+"نور",
+"زياد",
+"مدرب الرياضة",
+"كريم",
+"هدى",
+"طارق",
+"ريم",
+"سامي",
+"البطل"
 ],
 "hard": "ضربة قوية",
 "hardt": "أسرع لكنها أقل دقة!",
@@ -287,7 +299,25 @@
 "عملة شوكولاتة",
 "شارة المدرسة",
 "عملة منتصف الليل"
-]
+],
+"cupn": [
+"كأس الصف",
+"كأس المدرسة",
+"نهائي المدينة"
+],
+"cupr": [
+"القواعد المعتادة",
+"سبورة زلقة · 5 ضربات في كل هجوم",
+"جوخ بطيء · المنافس يبدأ متقدمًا 1-0"
+],
+"starc": [
+"فُز",
+"لا تستقبل أكثر من هدف",
+"لا تستقبل أي هدف"
+],
+"slv": "لون الكم",
+"opn": "جديد: {n}!",
+"cuplk": "أكمل أولًا: {n}"
 },
 "de": {
 "younick": "Dein Spitzname",
@@ -498,7 +528,19 @@
 "Felix",
 "Lena",
 "Jonas",
-"Rektor"
+"Rektor",
+"Ben",
+"Emma",
+"Luis",
+"Hanna",
+"Tim",
+"Sportlehrer",
+"Noah",
+"Lea",
+"Finn",
+"Clara",
+"Max",
+"Champion"
 ],
 "hard": "Power-Schuss",
 "hardt": "Schneller, aber ungenauer!",
@@ -577,7 +619,25 @@
 "Schokomünze",
 "Schulabzeichen",
 "Mitternachtsmünze"
-]
+],
+"cupn": [
+"Klassenpokal",
+"Schulpokal",
+"Stadtfinale"
+],
+"cupr": [
+"Die bekannten Regeln",
+"Rutschige Tafel · 5 Schüsse pro Angriff",
+"Langsamer Filz · Gegner führt 1:0"
+],
+"starc": [
+"Gewinne",
+"Höchstens 1 Gegentor",
+"Kein Gegentor"
+],
+"slv": "Ärmelfarbe",
+"opn": "Neu: {n}!",
+"cuplk": "Erst {n} beenden"
 },
 "es": {
 "younick": "Tu apodo",
@@ -788,7 +848,19 @@
 "Mateo",
 "Sofía",
 "Diego",
-"Director"
+"Director",
+"Pablo",
+"Carmen",
+"Álvaro",
+"Valeria",
+"Dani",
+"Profe de gimnasia",
+"Marcos",
+"Elena",
+"Iván",
+"Noa",
+"Leo",
+"Campeón"
 ],
 "hard": "Tiro fuerte",
 "hardt": "¡Más rápido, pero menos preciso!",
@@ -867,7 +939,25 @@
 "Moneda de chocolate",
 "Insignia escolar",
 "Moneda de medianoche"
-]
+],
+"cupn": [
+"Copa de la clase",
+"Copa del cole",
+"Final de la ciudad"
+],
+"cupr": [
+"Las reglas de siempre",
+"Pizarra que resbala · 5 tiros por ataque",
+"Fieltro lento · el rival empieza 1-0"
+],
+"starc": [
+"Gana",
+"Encaja 1 gol como máximo",
+"No encajes ningún gol"
+],
+"slv": "Color de manga",
+"opn": "¡Nuevo: {n}!",
+"cuplk": "Termina antes: {n}"
 },
 "fr": {
 "younick": "Ton surnom",
@@ -1078,7 +1168,19 @@
 "Hugo",
 "Inès",
 "Théo",
-"Dirlo"
+"Dirlo",
+"Nathan",
+"Emma",
+"Louis",
+"Jade",
+"Enzo",
+"Prof de sport",
+"Tom",
+"Léa",
+"Maël",
+"Zoé",
+"Noah",
+"Champion"
 ],
 "hard": "Tir puissant",
 "hardt": "Plus rapide, mais moins précis !",
@@ -1157,7 +1259,25 @@
 "Pièce en chocolat",
 "Insigne d'école",
 "Pièce de minuit"
-]
+],
+"cupn": [
+"Coupe de la classe",
+"Coupe de l'école",
+"Finale de la ville"
+],
+"cupr": [
+"Les règles habituelles",
+"Tableau glissant · 5 tirs par attaque",
+"Feutre lent · le rival mène 1-0"
+],
+"starc": [
+"Gagne",
+"Encaisse 1 but au plus",
+"N'encaisse aucun but"
+],
+"slv": "Couleur de manche",
+"opn": "Nouveau : {n} !",
+"cuplk": "Termine d'abord : {n}"
 },
 "hi": {
 "younick": "तुम्हारा उपनाम",
@@ -1368,7 +1488,19 @@
 "अर्जुन",
 "अनन्या",
 "कबीर",
-"हेडसर"
+"हेडसर",
+"आरव",
+"दिया",
+"विवान",
+"मीरा",
+"रोहन",
+"पीटी सर",
+"ईशान",
+"तारा",
+"यश",
+"सिया",
+"देव",
+"चैंपियन"
 ],
 "hard": "ज़ोरदार शॉट",
 "hardt": "तेज़, पर निशाना चूक सकता है!",
@@ -1447,7 +1579,25 @@
 "चॉकलेट सिक्का",
 "स्कूल बैज",
 "आधी रात का सिक्का"
-]
+],
+"cupn": [
+"कक्षा कप",
+"स्कूल कप",
+"शहर फ़ाइनल"
+],
+"cupr": [
+"वही पुराने नियम",
+"फिसलन भरा ब्लैकबोर्ड · हर हमले में 5 निशाने",
+"धीमा कपड़ा · विरोधी 1-0 से आगे"
+],
+"starc": [
+"जीतो",
+"ज़्यादा से ज़्यादा 1 गोल खाओ",
+"एक भी गोल मत खाओ"
+],
+"slv": "आस्तीन का रंग",
+"opn": "नया: {n}!",
+"cuplk": "पहले {n} पूरा करो"
 },
 "ja": {
 "younick": "ニックネーム",
@@ -1658,7 +1808,19 @@
 "けんた",
 "はるか",
 "りく",
-"校長"
+"校長",
+"そうた",
+"ひまり",
+"はると",
+"あおい",
+"だいち",
+"体育の先生",
+"かいと",
+"みお",
+"れん",
+"ゆい",
+"そら",
+"チャンピオン"
 ],
 "hard": "強打",
 "hardt": "速いけど、ねらいがブレる！",
@@ -1737,7 +1899,25 @@
 "チョコのコイン",
 "学校のバッジ",
 "真夜中のコイン"
-]
+],
+"cupn": [
+"クラスカップ",
+"学校カップ",
+"市の決勝"
+],
+"cupr": [
+"いつものルール",
+"すべる黒板・1回の攻撃で5回",
+"おそいフェルト・相手が1-0でスタート"
+],
+"starc": [
+"勝つ",
+"失点は1点まで",
+"無失点で勝つ"
+],
+"slv": "そでの色",
+"opn": "新登場：{n}！",
+"cuplk": "先に{n}をクリア"
 },
 "ko": {
 "younick": "내 별명",
@@ -1948,7 +2128,19 @@
 "지호",
 "하은",
 "준서",
-"교장"
+"교장",
+"도윤",
+"지우",
+"시우",
+"수아",
+"예준",
+"체육 선생님",
+"건우",
+"유나",
+"현우",
+"채원",
+"우진",
+"챔피언"
 ],
 "hard": "강슛",
 "hardt": "빠르지만 덜 정확해요!",
@@ -2027,7 +2219,25 @@
 "초콜릿 동전",
 "학교 배지",
 "한밤의 동전"
-]
+],
+"cupn": [
+"반 대항전",
+"학교 대항전",
+"도시 결승"
+],
+"cupr": [
+"익숙한 규칙",
+"미끄러운 칠판 · 공격마다 5번",
+"느린 펠트 · 상대가 1-0으로 시작"
+],
+"starc": [
+"이기기",
+"1골 이하로 막기",
+"한 골도 안 주기"
+],
+"slv": "소매 색",
+"opn": "새로 열림: {n}!",
+"cuplk": "먼저 {n} 끝내기"
 },
 "pt": {
 "younick": "Seu apelido",
@@ -2238,7 +2448,19 @@
 "Pedro",
 "Laura",
 "Rafael",
-"Diretor"
+"Diretor",
+"Lucas",
+"Beatriz",
+"Gabriel",
+"Manuela",
+"Bruno",
+"Treinador",
+"Thiago",
+"Clara",
+"Enzo",
+"Alice",
+"Davi",
+"Campeão"
 ],
 "hard": "Chute forte",
 "hardt": "Mais rápido, mas menos preciso!",
@@ -2317,7 +2539,25 @@
 "Moeda de chocolate",
 "Distintivo escolar",
 "Moeda da meia-noite"
-]
+],
+"cupn": [
+"Copa da turma",
+"Copa da escola",
+"Final da cidade"
+],
+"cupr": [
+"As regras de sempre",
+"Lousa que desliza · 5 toques por ataque",
+"Feltro lento · o rival começa 1-0"
+],
+"starc": [
+"Vença",
+"Leve no máximo 1 gol",
+"Não leve nenhum gol"
+],
+"slv": "Cor da manga",
+"opn": "Novo: {n}!",
+"cuplk": "Termine antes: {n}"
 },
 "ru": {
 "younick": "Твоё прозвище",
@@ -2528,7 +2768,19 @@
 "Дима",
 "Катя",
 "Саша",
-"Директор"
+"Директор",
+"Петя",
+"Аня",
+"Миша",
+"Оля",
+"Костя",
+"Физрук",
+"Лёша",
+"Даша",
+"Никита",
+"Соня",
+"Артём",
+"Чемпион"
 ],
 "hard": "Сильно",
 "hardt": "Быстрее, но не так точно!",
@@ -2607,7 +2859,25 @@
 "Шоколадная монета",
 "Школьный значок",
 "Полночная монета"
-]
+],
+"cupn": [
+"Кубок класса",
+"Кубок школы",
+"Финал города"
+],
+"cupr": [
+"Обычные правила",
+"Скользкая доска · 5 щелчков на атаку",
+"Медленное сукно · соперник ведёт 1:0"
+],
+"starc": [
+"Победи",
+"Пропусти не больше 1 гола",
+"Не пропусти ни одного"
+],
+"slv": "Цвет рукава",
+"opn": "Новое: {n}!",
+"cuplk": "Сначала пройди: {n}"
 },
 "zh": {
 "younick": "你的昵称",
@@ -2818,7 +3088,19 @@
 "小刚",
 "小丽",
 "小杰",
-"校长"
+"校长",
+"小强",
+"小芳",
+"小军",
+"小雪",
+"小龙",
+"体育老师",
+"小伟",
+"小梅",
+"小虎",
+"小燕",
+"小宇",
+"冠军"
 ],
 "hard": "大力弹",
 "hardt": "更快，但没那么准！",
@@ -2897,7 +3179,25 @@
 "巧克力金币",
 "校徽",
 "午夜硬币"
-]
+],
+"cupn": [
+"班级杯",
+"校园杯",
+"全市决赛"
+],
+"cupr": [
+"熟悉的规则",
+"很滑的黑板 · 每次进攻 5 次弹击",
+"较慢的绒布 · 对手 1-0 领先开局"
+],
+"starc": [
+"获胜",
+"最多丢 1 球",
+"一球不丢"
+],
+"slv": "袖子颜色",
+"opn": "新解锁：{n}！",
+"cuplk": "先完成{n}"
 },
 "id": {
 "hard": "Tembakan keras",
@@ -2913,7 +3213,19 @@
 "Agus",
 "Dewi",
 "Rizky",
-"Pak Guru"
+"Pak Guru",
+"Andi",
+"Putri",
+"Bayu",
+"Indah",
+"Fajar",
+"Guru Olahraga",
+"Dimas",
+"Ayu",
+"Yoga",
+"Citra",
+"Arif",
+"Sang Juara"
 ],
 "sub": "Bola Koin",
 "prof": "Profil",
@@ -3186,6 +3498,24 @@
 "Koin Cokelat",
 "Lencana Sekolah",
 "Koin Tengah Malam"
-]
+],
+"cupn": [
+"Piala Kelas",
+"Piala Sekolah",
+"Final Kota"
+],
+"cupr": [
+"Aturan biasa",
+"Papan licin · 5 sentilan tiap serangan",
+"Kain lambat · lawan mulai unggul 1-0"
+],
+"starc": [
+"Menang",
+"Kebobolan paling banyak 1",
+"Tanpa kebobolan"
+],
+"slv": "Warna lengan",
+"opn": "Baru: {n}!",
+"cuplk": "Selesaikan dulu {n}"
 }
 }

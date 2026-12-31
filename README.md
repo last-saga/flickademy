@@ -1,6 +1,6 @@
 # Flickademy
 
-Penny football on a school desk. HTML5 game (three.js) in a Capacitor 8 app, with an online server that is not live yet.
+Penny football on a school desk. HTML5 game (three.js) in a Capacitor 8 app, with an online server at api.flickademy.com.
 
 - `src/`: the game (`stage.html` is the page; `coins.js`, `deskjs.js`, `share.js` and `langs.json` go into it)
 - `src/share.js`: the picture after a match and the challenge link (`#c=…`), which holds the score and best goal; no server involved

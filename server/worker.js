@@ -2,7 +2,7 @@
 import { H, W, R, GW, VMAX, HARD, HERR, DT, GOALS, SHOTS, NEED, KM, kickCoins, isFree, makeShot, step, handOK } from './core.js';
 
 const TURN_MS = 30000, AWAY_MS = 30000, KEEPER = 430, num = x => typeof x === 'number' && isFinite(x);
-const json = o => new Response(JSON.stringify(o), { headers: { 'content-type': 'application/json' } });
+const json = o => new Response(JSON.stringify(o), { headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*' } });
 const nick = s => /^\d{1,2}\.\d{1,2}\.\d{1,2}$/.test(s || '') ? s : '0.0.1';        // players pick from word lists, never free text
 const own = s => (s || '').replace(/[^\p{L}\p{M}\p{N} ]/gu, '').trim().slice(0, 12);        // typed names are shown only among friends, in games joined by code
 const okId = s => /^[a-z0-9]{12,40}$/.test(s || '');
@@ -22,6 +22,7 @@ export default {
       if (k === 'cup' && code === 'public') return env.LOBBY.get(env.LOBBY.idFromName('main')).fetch(req);
       return new Response('bad request', { status: 400 });
     }
+    if (u.hostname === 'api.flickademy.com') return Response.redirect('https://flickademy.com/', 302);
     return env.ASSETS.fetch(req);
   }
 };

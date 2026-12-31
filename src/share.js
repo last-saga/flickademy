@@ -41,7 +41,7 @@ function still(w,h,gl,rc,o={}){
  const cs=gl?gl.o:[{x:W/2-170,y:520},{x:W/2+190,y:640}];cs.forEach((p,i)=>{coins3[i].position.set(gx(p.x),.4,gz(p.y));coins3[i].rotation.set(0,.5-i*.9,0)});
  const hero=coins3[2],hs_=hero.scale.x;hero.position.set(gx(end.x)+0,112,-H/2-6);hero.scale.setScalar(1.75);hero.rotation.set(0,0,0);hero.lookAt(C.position);hero.rotateX(Math.PI/2);hero.rotateOnAxis(V3(1,0,.45).normalize(),.42);hero.rotateY(.12);
  handG.visible=true;handG.position.set(0,0,-H/2);handG.rotation.y=0;handK.rotation.y=Math.atan2(-(gl?-gl.k:60)-KX,KT-KY);handG.sleeve.color.set(rc||'#e8b21a');
- const hw=gl&&gl.w;handE.visible=!!hw;if(hw){handE.position.set(gx(hw.x),0,gz(hw.y));handE.rotation.y=-(hw.a+(Math.sin(hw.a)>.02?Math.PI:0));handE.sleeve.color.set('#2456c4')}
+ const hw=gl&&gl.w;handE.visible=!!hw;if(hw){handE.position.set(gx(hw.x),0,gz(hw.y));handE.rotation.y=-(hw.a+(Math.sin(hw.a)>.02?Math.PI:0));handE.sleeve.color.set(mySl())}
  goalLine.visible=true;goalLine.position.z=-(H/2-8);
  /* the coin's way as a glowing ribbon lying on the desk, rising into the coin at the end */
  let rib=null;{const Q=P||[prev,end],T0=Q[0].t||0,T1=Q[Q.length-1].t||1,N=90,V=[],K=[],I=[];let px=null;for(let i=0;i<=N;i++){const k=i/N,p=P?wayAt(P,T0+(T1-T0)*k):{x:prev.x+(end.x-prev.x)*k,y:prev.y+(end.y-prev.y)*k},q=P?wayAt(P,T0+(T1-T0)*Math.min(1,k+.02)):end;let dx=q.x-p.x,dy=q.y-p.y,l=Math.hypot(dx,dy);if(l<1e-3){[dx,dy]=px||[0,-1]}else{dx/=l;dy/=l}px=[dx,dy];const wd=10+46*k,up=2+Math.max(0,(k-.9)/.1)**2*34;

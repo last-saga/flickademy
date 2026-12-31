@@ -2,6 +2,7 @@
   "name": "flickademy",
   "main": "server/worker.js",
   "compatibility_date": "2026-09-01",
+  "routes": [ { "pattern": "api.flickademy.com", "custom_domain": true } ],
   "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": ["/ws", "/api/*"] },
   "durable_objects": { "bindings": [
     { "name": "LOBBY", "class_name": "Lobby" }, { "name": "ROOM", "class_name": "Room" }, { "name": "CUP", "class_name": "Cup" } ] },
