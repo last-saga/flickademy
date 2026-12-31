@@ -1,5 +1,5 @@
 // Builds the game from src/ into two copies:
-//   www/     inside the phone app: no online play, fonts and three.js bundled, nothing loaded from other servers
+//   www/     inside the phone app: fonts and three.js bundled, no files loaded from other servers; online matches go to api.flickademy.com
 //   public/  the website, served by the Cloudflare Worker in server/ together with online play
 // and writes server/core.js, the match physics that the server shares with the game.
 import { readFileSync, writeFileSync, cpSync, mkdirSync, rmSync } from "node:fs";

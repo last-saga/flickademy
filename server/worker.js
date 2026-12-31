@@ -153,8 +153,8 @@ export class Room {
     if (!this.G || this.G.over) { this.leave(i); return; }
     this.all({ t: 'away' }); p.away = setTimeout(() => { const j = this.ps.indexOf(p); if (j >= 0 && !p.ws) this.leave(j); }, AWAY_MS);
   }
-  async report(id) { if (!this.meta?.cup || this.meta.done) return; this.meta.done = true; await this.ctx.storage.put('meta', this.meta); await this.env.CUP.get(this.env.CUP.idFromName(this.meta.cup)).fetch('https://x/result', { method: 'POST', body: JSON.stringify({ m: this.meta.m, id }) }); }
-  async alarm() { if (this.G || !this.meta?.ids) return; const here = this.ps.find(p => p.ws); const id = here ? here.id : this.meta.ids[0]; if (here) send(here.ws, { t: 'walk' }); await this.report(id); }
+  async report(id) { if (!this.meta?.cup || this.meta.done) return; this.meta.done = true; await this.ctx.storage.put('meta', this.meta); await this.ctx.storage.setAlarm(Date.now() + 3600e3); /* an hour later the room forgets who played */ await this.env.CUP.get(this.env.CUP.idFromName(this.meta.cup)).fetch('https://x/result', { method: 'POST', body: JSON.stringify({ m: this.meta.m, id }) }); }
+  async alarm() { if (this.meta?.done) { await this.ctx.storage.deleteAll(); return; } if (this.G || !this.meta?.ids) return; const here = this.ps.find(p => p.ws); const id = here ? here.id : this.meta.ids[0]; if (here) send(here.ws, { t: 'walk' }); await this.report(id); }
 }
 
 /* a knockout cup for 2 to 8 players */
