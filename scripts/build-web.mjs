@@ -19,8 +19,8 @@ for (const [dir, html] of [["www", app], ["public", web]]) {
   cpSync("assets/fonts", dir + "/fonts", { recursive: true }); cpSync("assets/three.min.js", dir + "/three.min.js");
   for (const f of ["langs.json", "hands.json", "wood.jpg", "woodb.jpg", "chalk.jpg", "felt.jpg", "floor.jpg"]) cpSync("src/" + f, dir + "/" + f);
 }
-// docs/ is the public website (GitHub Pages): the same offline game as in the app, next to the privacy and support pages
-writeFileSync("docs/index.html", one(web, '<meta name="viewport"', '<script>window.FK_APP=1</script>\n<meta name="viewport"')
+// docs/ is the public website (GitHub Pages), next to the privacy and support pages; its online matches run on the Worker at api.flickademy.com
+writeFileSync("docs/index.html", web
   .replace("</title>", '</title>\n<meta property="og:title" content="Flickademy"><meta property="og:description" content="Three coins, one school desk. Can you score past the finger?"><meta property="og:url" content="https://flickademy.com/"><meta property="og:type" content="website"><meta property="og:image" content="https://flickademy.com/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">\n<script>if(location.protocol==="http:"&&location.hostname==="flickademy.com")location.protocol="https:"</script>'));
 rmSync("docs/fonts", { recursive: true, force: true }); cpSync("www/fonts", "docs/fonts", { recursive: true });
 for (const f of ["three.min.js", "langs.json", "hands.json", "wood.jpg", "woodb.jpg", "chalk.jpg", "felt.jpg", "floor.jpg"]) cpSync("www/" + f, "docs/" + f);
