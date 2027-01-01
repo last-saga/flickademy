@@ -11,7 +11,7 @@ writeFileSync("server/core.js", "// Generated from the game: do not edit by hand
 s = s.replace(/<meta name="claude:search"[^>]*>\n?/, "");
 s = one(s, s.match(/<link href="https:\/\/fonts\.googleapis\.com[^>]*>/)[0], '<link rel="stylesheet" href="fonts/fonts.css">');
 s = one(s, "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js", "three.min.js");
-const app = one(s, '<meta name="viewport"', '<script>window.FK_APP=1</script>\n<meta name="viewport"');
+const app = one(one(s, '<meta name="viewport"', '<script>window.FK_APP=1</script>\n<meta name="viewport"'), "<body>", '<body>\n<script src="lastsaga.js"></script>'); // Last Saga Games opening screen, app only
 const web = one(s, "</title>", '</title>\n<meta name="description" content="Penny football on a school desk: flick a coin between the other two and score past the goalkeeper finger.">\n<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">');
 for (const [dir, html] of [["www", app], ["public", web]]) {
   rmSync(dir, { recursive: true, force: true }); mkdirSync(dir);
@@ -19,6 +19,7 @@ for (const [dir, html] of [["www", app], ["public", web]]) {
   cpSync("assets/fonts", dir + "/fonts", { recursive: true }); cpSync("assets/three.min.js", dir + "/three.min.js");
   for (const f of ["langs.json", "hands.json", "wood.jpg", "woodb.jpg", "chalk.jpg", "felt.jpg", "floor.jpg"]) cpSync("src/" + f, dir + "/" + f);
 }
+cpSync("assets/lastsaga.js", "www/lastsaga.js");
 // docs/ is the public website (GitHub Pages), next to the privacy and support pages; its online matches run on the Worker at api.flickademy.com
 writeFileSync("docs/index.html", web
   .replace("</title>", '</title>\n<meta property="og:title" content="Flickademy"><meta property="og:description" content="Three coins, one school desk. Can you score past the finger?"><meta property="og:url" content="https://flickademy.com/"><meta property="og:type" content="website"><meta property="og:image" content="https://flickademy.com/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">\n<script>if(location.protocol==="http:"&&location.hostname==="flickademy.com")location.protocol="https:"</script>'));
